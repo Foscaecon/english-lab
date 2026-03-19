@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="English Lab">
+<meta name="theme-color" content="#0D1117">
+<title>English Lab</title>
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODAgMTgwIj48cmVjdCB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgcng9IjQwIiBmaWxsPSIjMEQxMTE3Ii8+PHRleHQgeD0iOTAiIHk9IjExNSIgZm9udC1zaXplPSI5MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzU4QTZGRiI+RTwvdGV4dD48L3N2Zz4=">
+<link rel="manifest" href="data:application/json;base64,eyJuYW1lIjoiRW5nbGlzaCBMYWIiLCJzaG9ydF9uYW1lIjoiRW5nTGFiIiwic3RhcnRfdXJsIjoiLiIsImRpc3BsYXkiOiJzdGFuZGFsb25lIiwiYmFja2dyb3VuZF9jb2xvciI6IiMwRDExMTciLCJ0aGVtZV9jb2xvciI6IiMwRDExMTciLCJpY29ucyI6W3sic3JjIjoiZGF0YTppbWFnZS9zdmcreG1sO2Jhc2U2NCxQSE4yWnlCNGJXeHVjejBpYUhSMGNEb3ZMM2QzZHk1M015NXZjbWN2TWpBd01DOXpkbWNpSUhacFpYZENiM2c5SWpBZ01DQXhPREFnTVRnd0lqNDhjbVZqZENCM2FXUjBhRDBpTVRnd0lpQm9aV2xuYUhROUlqRTRNQ0lnY25nOUlqUXdJaUJtYVd4c1BTSWpNRVF4TVRFM0lpOCtQSFJsZUhRZ2VEMGlPVEFpSUhrOUlqRXhOU0lnWm05dWRDMXphWHBsUFNJNU1DSWdkR1Y0ZEMxaGJtTm9iM0k5SW0xcFpHUnNaU0lnWm1sc2JEMGlJelU0UVRZR1JpSStSVHd2ZEdWNGRENDhMM04yWno0PSIsInNpemVzIjoiMTkyeDE5MiIsInR5cGUiOiJpbWFnZS9zdmcreG1sIn1dfQ==">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#0D1117;--surface:#161B22;--surfaceLight:#1C2333;--border:#30363D;--borderLight:#444C56;--text:#E6EDF3;--textMuted:#8B949E;--accent:#58A6FF;--accentDim:#1F3A5F;--green:#3FB950;--greenDim:#1A3A2A;--red:#F85149;--redDim:#3D1A1A;--orange:#D29922;--orangeDim:#3D2E0A;--purple:#BC8CFF;--purpleDim:#2D1F4E}
+body{background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;min-height:100vh;min-height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);overscroll-behavior:none;-webkit-font-smoothing:antialiased}
+.app{max-width:640px;margin:0 auto;padding:20px 14px 48px}
+h1{font-family:'DM Serif Display',serif;font-size:30px;font-weight:400;background:linear-gradient(135deg,var(--accent),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-align:center}
+.subtitle{text-align:center;font-size:12px;color:var(--textMuted);letter-spacing:0.06em;text-transform:uppercase;margin-top:4px}
+.tabs{display:flex;gap:3px;padding:3px;background:var(--surface);border-radius:12px;border:1px solid var(--border);margin:20px 0}
+.tab{flex:1;padding:9px 4px;border:none;border-radius:9px;cursor:pointer;background:transparent;color:var(--textMuted);font-family:'Outfit',sans-serif;font-weight:500;font-size:11px;transition:all 0.2s}
+.tab.active{background:var(--accentDim);color:var(--accent)}
+.tab-icon{font-size:14px;display:block;margin-bottom:1px}
+.chips{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:16px}
+.chip{padding:7px 12px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--textMuted);cursor:pointer;font-family:'Outfit',sans-serif;font-size:12px;font-weight:600;white-space:nowrap;transition:all 0.15s}
+.chip.active{border-color:var(--accent);background:var(--accentDim);color:var(--accent)}
+.progress-bar{display:flex;align-items:center;gap:12px;color:var(--textMuted);font-size:13px;margin-bottom:16px}
+.card{min-height:240px;border-radius:16px;cursor:pointer;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--surfaceLight),var(--surface));border:1px solid var(--border);padding:28px;display:flex;flex-direction:column;justify-content:center;align-items:center;transition:all 0.3s;text-align:center}
+.card.flipped{box-shadow:0 0 40px rgba(88,166,255,0.08)}
+.card-counter{position:absolute;top:14px;right:18px;color:var(--textMuted);font-size:11px}
+.card-level{position:absolute;top:14px;left:18px;font-size:10px;font-weight:700;padding:2px 8px;border-radius:4px}
+.card-word{font-family:'DM Serif Display',serif;font-size:34px;color:var(--text);margin-bottom:4px}
+.card-tr{font-size:13px;color:var(--textMuted);margin-bottom:8px}
+.card-example{font-size:13px;color:var(--textMuted);font-style:italic;max-width:400px}
+.card-ru{font-family:'DM Serif Display',serif;font-size:26px;margin-bottom:6px}
+.card-back-tr{font-size:12px;color:var(--textMuted);margin-bottom:10px}
+.card-back-pair{font-size:14px;color:var(--textMuted);margin-bottom:12px}
+.card-back-pair strong{color:var(--text)}
+.card-back-example{font-size:12px;color:var(--textMuted);font-style:italic;max-width:380px}
+.actions{display:flex;gap:12px;justify-content:center;margin-top:16px}
+.btn{padding:11px 24px;border-radius:10px;border:none;cursor:pointer;font-family:'Outfit',sans-serif;font-weight:600;font-size:13px;transition:all 0.15s}
+.btn-learn{border:1px solid var(--orange);background:var(--orangeDim);color:var(--orange)}
+.btn-know{border:1px solid var(--green);background:var(--greenDim);color:var(--green)}
+.btn-accent{background:var(--accentDim);color:var(--accent)}
+.btn-purple{border:1px solid var(--purple);background:var(--purpleDim);color:var(--purple)}
+.btn-muted{background:var(--surface);color:var(--textMuted);border:1px solid var(--border)}
+.btn:disabled{opacity:0.4;cursor:default}
+.search-input{padding:10px 14px;border-radius:10px;border:1px solid var(--borderLight);background:var(--surface);color:var(--text);font-family:'Outfit',sans-serif;font-size:14px;outline:none;width:100%}
+.dict-list{display:flex;flex-direction:column;gap:5px;max-height:420px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.dict-item{padding:9px 14px;border-radius:10px;background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;gap:12px}
+.dict-level{font-size:10px;font-weight:700;padding:2px 6px;border-radius:4px;flex-shrink:0}
+.dict-word{font-family:'DM Serif Display',serif;font-size:15px;color:var(--text)}
+.dict-tr{font-size:10px;color:var(--textMuted);font-weight:400}
+.dict-ru{font-size:11px;color:var(--accent);margin-top:1px}
+.grammar-card{padding:18px;border-radius:12px;border:1px solid var(--border);background:var(--surface);transition:all 0.3s;margin-bottom:14px}
+.grammar-card.correct{border-color:var(--green);background:var(--greenDim)}
+.grammar-card.wrong{border-color:var(--red);background:var(--redDim)}
+.grammar-sentence{font-size:14px;color:var(--text);margin-bottom:10px;line-height:1.6}
+.grammar-input-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.grammar-input{flex:1;min-width:140px;padding:7px 11px;border-radius:8px;border:1px solid var(--borderLight);background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;font-size:13px;outline:none}
+.grammar-check{padding:7px 14px;border-radius:8px;border:none;background:var(--accentDim);color:var(--accent);cursor:pointer;font-family:'Outfit',sans-serif;font-weight:600;font-size:12px}
+.grammar-check.done{background:var(--greenDim);color:var(--green);cursor:default}
+.feedback{margin-top:8px;font-size:12px}
+.idiom-card{padding:16px;border-radius:12px;border:1px solid var(--border);background:var(--surface);cursor:pointer;transition:all 0.2s;margin-bottom:10px}
+.idiom-card.open{border-color:var(--accent);background:var(--surfaceLight)}
+.idiom-header{display:flex;justify-content:space-between;align-items:center}
+.idiom-title{font-family:'DM Serif Display',serif;font-size:16px;color:var(--text)}
+.idiom-arrow{color:var(--textMuted);font-size:16px;transition:transform 0.2s}
+.idiom-card.open .idiom-arrow{transform:rotate(180deg)}
+.idiom-body{margin-top:10px;padding-top:10px;border-top:1px solid var(--border)}
+.idiom-meaning{font-size:13px;color:var(--accent);margin-bottom:4px}
+.idiom-example{font-size:12px;color:var(--textMuted);font-style:italic}
+.quiz-phrase{padding:28px;border-radius:14px;text-align:center;background:linear-gradient(135deg,var(--purpleDim),var(--surface));border:1px solid var(--border);margin-bottom:18px}
+.quiz-phrase-text{font-family:'DM Serif Display',serif;font-size:22px;color:var(--text)}
+.quiz-opt{padding:12px 16px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;font-family:'Outfit',sans-serif;font-size:13px;text-align:left;transition:all 0.2s;width:100%;margin-bottom:8px}
+.quiz-opt.right{border-color:var(--green);background:var(--greenDim)}
+.quiz-opt.wrong-sel{border-color:var(--red);background:var(--redDim)}
+.drop-zone{min-height:56px;padding:14px;border-radius:12px;border:2px dashed var(--borderLight);background:var(--surface);display:flex;flex-wrap:wrap;gap:7px;align-items:center;transition:all 0.3s;margin-bottom:16px}
+.drop-zone.correct{border-color:var(--green);background:var(--greenDim)}
+.drop-zone.wrong{border-color:var(--red);background:var(--redDim)}
+.word-tile{padding:5px 12px;border-radius:7px;background:var(--accentDim);color:var(--accent);font-size:14px;font-weight:500;cursor:pointer}
+.word-bank{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px}
+.bank-word{padding:7px 14px;border-radius:7px;border:1px solid var(--border);background:var(--surfaceLight);color:var(--text);font-size:14px;font-weight:500;cursor:pointer;transition:all 0.15s}
+.bank-word.used{background:var(--bg);color:var(--border);opacity:0.3;cursor:default}
+.hidden{display:none}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.fade-in{animation:fadeIn 0.3s ease}
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+
+<script>
+// ─── DATA ──────────────────────────────────────────────────────────────
+const VOCAB_SETS = [
+  {
+    title: "A0 · Beginner",
+    icon: "🌱",
+    level: "A0",
+    color: "#4ADE80",
+    words: [
+      { en: "hello", tr: "хэлоу", ru: "привет", example: "Hello! How are you?" },
+      { en: "goodbye", tr: "гудбай", ru: "до свидания", example: "Goodbye, see you tomorrow." },
+      { en: "please", tr: "плиз", ru: "пожалуйста", example: "Please help me." },
+      { en: "thank you", tr: "сэнк ю", ru: "спасибо", example: "Thank you very much." },
+      { en: "yes", tr: "йес", ru: "да", example: "Yes, I agree." },
+      { en: "no", tr: "ноу", ru: "нет", example: "No, thank you." },
+      { en: "name", tr: "нэйм", ru: "имя", example: "My name is Anna." },
+      { en: "water", tr: "уотэ", ru: "вода", example: "I want water." },
+      { en: "food", tr: "фуд", ru: "еда", example: "The food is good." },
+      { en: "house", tr: "хаус", ru: "дом", example: "This is my house." },
+      { en: "cat", tr: "кэт", ru: "кот / кошка", example: "The cat is small." },
+      { en: "dog", tr: "дог", ru: "собака", example: "I have a dog." },
+      { en: "book", tr: "бук", ru: "книга", example: "I read a book." },
+      { en: "car", tr: "кар", ru: "машина", example: "The car is red." },
+      { en: "day", tr: "дэй", ru: "день", example: "Today is a good day." },
+      { en: "night", tr: "найт", ru: "ночь", example: "Good night!" },
+      { en: "morning", tr: "морнинг", ru: "утро", example: "Good morning." },
+      { en: "man", tr: "мэн", ru: "мужчина", example: "The man is tall." },
+      { en: "woman", tr: "вумэн", ru: "женщина", example: "The woman is kind." },
+      { en: "child", tr: "чайлд", ru: "ребёнок", example: "The child is playing." },
+      { en: "friend", tr: "фрэнд", ru: "друг", example: "She is my friend." },
+      { en: "family", tr: "фэмили", ru: "семья", example: "I love my family." },
+      { en: "mother", tr: "мазэ", ru: "мать / мама", example: "My mother is a doctor." },
+      { en: "father", tr: "фазэ", ru: "отец / папа", example: "My father works here." },
+      { en: "big", tr: "биг", ru: "большой", example: "The house is big." },
+      { en: "small", tr: "смол", ru: "маленький", example: "A small cat." },
+      { en: "good", tr: "гуд", ru: "хороший", example: "This is good." },
+      { en: "bad", tr: "бэд", ru: "плохой", example: "Bad weather today." },
+      { en: "new", tr: "нью", ru: "новый", example: "I have a new phone." },
+      { en: "old", tr: "оулд", ru: "старый", example: "An old building." },
+      { en: "hot", tr: "хот", ru: "горячий / жарко", example: "The coffee is hot." },
+      { en: "cold", tr: "коулд", ru: "холодный / холодно", example: "It is cold today." },
+      { en: "happy", tr: "хэпи", ru: "счастливый", example: "I am happy." },
+      { en: "sad", tr: "сэд", ru: "грустный", example: "She is sad." },
+      { en: "eat", tr: "ит", ru: "есть / кушать", example: "I eat breakfast." },
+      { en: "drink", tr: "дринк", ru: "пить", example: "I drink tea." },
+      { en: "go", tr: "гоу", ru: "идти / ехать", example: "I go to school." },
+      { en: "come", tr: "кам", ru: "приходить", example: "Come here, please." },
+      { en: "see", tr: "си", ru: "видеть", example: "I see a bird." },
+      { en: "hear", tr: "хиэ", ru: "слышать", example: "I hear music." },
+      { en: "want", tr: "уонт", ru: "хотеть", example: "I want to sleep." },
+      { en: "like", tr: "лайк", ru: "нравиться", example: "I like ice cream." },
+      { en: "have", tr: "хэв", ru: "иметь", example: "I have two brothers." },
+      { en: "know", tr: "ноу", ru: "знать", example: "I know this word." },
+      { en: "say", tr: "сэй", ru: "сказать", example: "What did you say?" },
+      { en: "give", tr: "гив", ru: "давать", example: "Give me the pen." },
+      { en: "take", tr: "тэйк", ru: "брать", example: "Take this book." },
+      { en: "make", tr: "мэйк", ru: "делать / создавать", example: "I make coffee." },
+      { en: "one", tr: "уан", ru: "один", example: "One apple." },
+      { en: "two", tr: "ту", ru: "два", example: "Two cups of tea." },
+      { en: "three", tr: "сри", ru: "три", example: "Three children." },
+      { en: "money", tr: "мани", ru: "деньги", example: "I have money." },
+      { en: "work", tr: "уёрк", ru: "работа / работать", example: "I go to work." },
+      { en: "time", tr: "тайм", ru: "время", example: "What time is it?" },
+      { en: "today", tr: "тудэй", ru: "сегодня", example: "Today is Monday." },
+      { en: "tomorrow", tr: "тумороу", ru: "завтра", example: "See you tomorrow." },
+      { en: "yesterday", tr: "йестэдэй", ru: "вчера", example: "Yesterday was Sunday." },
+      { en: "here", tr: "хиэ", ru: "здесь", example: "I am here." },
+      { en: "there", tr: "зэа", ru: "там", example: "He is over there." },
+      { en: "where", tr: "уэа", ru: "где", example: "Where is the station?" },
+      { en: "when", tr: "уэн", ru: "когда", example: "When do you start?" },
+      { en: "what", tr: "уот", ru: "что", example: "What is this?" },
+      { en: "who", tr: "ху", ru: "кто", example: "Who is she?" },
+      { en: "how", tr: "хау", ru: "как", example: "How are you?" },
+      { en: "why", tr: "уай", ru: "почему", example: "Why are you late?" },
+      { en: "open", tr: "оупэн", ru: "открывать / открытый", example: "Open the door." },
+      { en: "close", tr: "клоуз", ru: "закрывать / закрытый", example: "Close the window." },
+      { en: "buy", tr: "бай", ru: "покупать", example: "I buy bread." },
+      { en: "help", tr: "хэлп", ru: "помогать / помощь", example: "Can you help me?" },
+      { en: "sleep", tr: "слип", ru: "спать", example: "I want to sleep." },
+      { en: "read", tr: "рид", ru: "читать", example: "I read every day." },
+      { en: "write", tr: "райт", ru: "писать", example: "Write your name." },
+      { en: "speak", tr: "спик", ru: "говорить", example: "Do you speak English?" },
+      { en: "listen", tr: "лисн", ru: "слушать", example: "Listen to me." },
+      { en: "love", tr: "лав", ru: "любить / любовь", example: "I love you." },
+      { en: "live", tr: "лив", ru: "жить", example: "I live in Moscow." },
+      { en: "school", tr: "скул", ru: "школа", example: "Children go to school." },
+      { en: "city", tr: "сити", ru: "город", example: "Moscow is a big city." },
+      { en: "street", tr: "стрит", ru: "улица", example: "A long street." },
+      { en: "color", tr: "калэ", ru: "цвет", example: "What color is it?" },
+      { en: "black", tr: "блэк", ru: "чёрный", example: "A black cat." },
+      { en: "white", tr: "уайт", ru: "белый", example: "White snow." },
+      { en: "red", tr: "рэд", ru: "красный", example: "A red car." },
+      { en: "blue", tr: "блу", ru: "синий / голубой", example: "The sky is blue." },
+      { en: "green", tr: "грин", ru: "зелёный", example: "Green grass." },
+      { en: "beautiful", tr: "бьютифул", ru: "красивый", example: "A beautiful flower." },
+      { en: "right", tr: "райт", ru: "правый / правильный", example: "Turn right." },
+      { en: "left", tr: "лэфт", ru: "левый", example: "Turn left." },
+      { en: "start", tr: "старт", ru: "начинать", example: "Let's start." },
+      { en: "stop", tr: "стоп", ru: "останавливать(ся)", example: "Stop here." },
+      { en: "think", tr: "синк", ru: "думать", example: "I think so." },
+      { en: "put", tr: "пут", ru: "класть / ставить", example: "Put it on the table." },
+      { en: "run", tr: "ран", ru: "бежать", example: "The dog can run fast." },
+      { en: "walk", tr: "уок", ru: "ходить пешком", example: "I walk to work." },
+      { en: "sit", tr: "сит", ru: "сидеть", example: "Sit down, please." },
+      { en: "stand", tr: "стэнд", ru: "стоять", example: "Stand up." },
+      { en: "play", tr: "плэй", ru: "играть", example: "Children play outside." },
+      { en: "learn", tr: "лёрн", ru: "учить(ся)", example: "I learn English." },
+      { en: "try", tr: "трай", ru: "пробовать / пытаться", example: "Try again." },
+      { en: "look", tr: "лук", ru: "смотреть", example: "Look at this." },
+    ],
+  },
+  {
+    title: "A1 · Elementary",
+    icon: "🌿",
+    level: "A1",
+    color: "#34D399",
+    words: [
+      { en: "agree", tr: "эгри", ru: "соглашаться", example: "I agree with you." },
+      { en: "answer", tr: "ансэ", ru: "отвечать / ответ", example: "Please answer my question." },
+      { en: "arrive", tr: "эрайв", ru: "прибывать", example: "The train arrives at 6." },
+      { en: "ask", tr: "аск", ru: "спрашивать / просить", example: "Can I ask a question?" },
+      { en: "believe", tr: "билив", ru: "верить / полагать", example: "I believe you." },
+      { en: "bring", tr: "бринг", ru: "приносить", example: "Bring your passport." },
+      { en: "build", tr: "билд", ru: "строить", example: "They build houses." },
+      { en: "call", tr: "кол", ru: "звонить / называть", example: "Call me tomorrow." },
+      { en: "carry", tr: "кэри", ru: "нести / носить", example: "Carry this bag." },
+      { en: "change", tr: "чэйндж", ru: "менять / изменение", example: "I need to change money." },
+      { en: "choose", tr: "чуз", ru: "выбирать", example: "Choose one option." },
+      { en: "clean", tr: "клин", ru: "чистить / чистый", example: "Clean the room." },
+      { en: "cook", tr: "кук", ru: "готовить (еду)", example: "She can cook well." },
+      { en: "cost", tr: "кост", ru: "стоить / стоимость", example: "How much does it cost?" },
+      { en: "count", tr: "каунт", ru: "считать", example: "Count to ten." },
+      { en: "cut", tr: "кат", ru: "резать", example: "Cut the paper." },
+      { en: "decide", tr: "дисайд", ru: "решать", example: "I can't decide." },
+      { en: "describe", tr: "дискрайб", ru: "описывать", example: "Describe the picture." },
+      { en: "die", tr: "дай", ru: "умирать", example: "The flowers will die without water." },
+      { en: "drive", tr: "драйв", ru: "водить (машину)", example: "Can you drive?" },
+      { en: "enjoy", tr: "инджой", ru: "наслаждаться", example: "I enjoy reading." },
+      { en: "enter", tr: "энтэ", ru: "входить", example: "Enter the room." },
+      { en: "explain", tr: "иксплэйн", ru: "объяснять", example: "Please explain this word." },
+      { en: "fall", tr: "фол", ru: "падать", example: "Leaves fall in autumn." },
+      { en: "feel", tr: "фил", ru: "чувствовать", example: "I feel tired." },
+      { en: "fill", tr: "фил", ru: "заполнять / наполнять", example: "Fill the form." },
+      { en: "find", tr: "файнд", ru: "находить", example: "I can't find my keys." },
+      { en: "finish", tr: "финиш", ru: "заканчивать", example: "Finish your homework." },
+      { en: "fly", tr: "флай", ru: "летать", example: "Birds can fly." },
+      { en: "follow", tr: "фолоу", ru: "следовать", example: "Follow me." },
+      { en: "forget", tr: "фогэт", ru: "забывать", example: "Don't forget your bag." },
+      { en: "grow", tr: "гроу", ru: "расти / выращивать", example: "Trees grow slowly." },
+      { en: "happen", tr: "хэпэн", ru: "происходить / случаться", example: "What happened?" },
+      { en: "hold", tr: "хоулд", ru: "держать", example: "Hold my hand." },
+      { en: "hope", tr: "хоуп", ru: "надеяться / надежда", example: "I hope so." },
+      { en: "hurt", tr: "хёрт", ru: "причинять боль / болеть", example: "My head hurts." },
+      { en: "join", tr: "джойн", ru: "присоединяться", example: "Join our team." },
+      { en: "keep", tr: "кип", ru: "хранить / продолжать", example: "Keep going." },
+      { en: "laugh", tr: "лаф", ru: "смеяться", example: "They laughed a lot." },
+      { en: "leave", tr: "лив", ru: "уходить / оставлять", example: "I leave at 8 AM." },
+      { en: "lend", tr: "лэнд", ru: "одалживать (кому-то)", example: "Can you lend me a pen?" },
+      { en: "lose", tr: "луз", ru: "терять / проигрывать", example: "Don't lose your ticket." },
+      { en: "mean", tr: "мин", ru: "значить / иметь в виду", example: "What does this mean?" },
+      { en: "meet", tr: "мит", ru: "встречать(ся)", example: "Nice to meet you." },
+      { en: "move", tr: "мув", ru: "двигаться / переезжать", example: "We moved to a new flat." },
+      { en: "need", tr: "нид", ru: "нуждаться", example: "I need your help." },
+      { en: "notice", tr: "ноутис", ru: "замечать", example: "Did you notice the sign?" },
+      { en: "offer", tr: "офэ", ru: "предлагать / предложение", example: "He offered me coffee." },
+      { en: "order", tr: "ордэ", ru: "заказывать / порядок", example: "I'd like to order lunch." },
+      { en: "own", tr: "оун", ru: "собственный / владеть", example: "I own a bicycle." },
+      { en: "pay", tr: "пэй", ru: "платить", example: "I'll pay by card." },
+      { en: "pick", tr: "пик", ru: "выбирать / собирать", example: "Pick a card." },
+      { en: "plan", tr: "плэн", ru: "план / планировать", example: "What's the plan?" },
+      { en: "prepare", tr: "припэа", ru: "готовить(ся)", example: "Prepare for the test." },
+      { en: "promise", tr: "промис", ru: "обещать / обещание", example: "I promise to call." },
+      { en: "pull", tr: "пул", ru: "тянуть", example: "Pull the door." },
+      { en: "push", tr: "пуш", ru: "толкать", example: "Push the button." },
+      { en: "reach", tr: "рич", ru: "достигать / дотягиваться", example: "We reached the city at noon." },
+      { en: "remember", tr: "римэмбэ", ru: "помнить", example: "I remember your name." },
+      { en: "return", tr: "ритёрн", ru: "возвращать(ся)", example: "I'll return the book tomorrow." },
+      { en: "save", tr: "сэйв", ru: "спасать / экономить / сохранять", example: "Save your work." },
+      { en: "sell", tr: "сэл", ru: "продавать", example: "They sell fresh bread." },
+      { en: "send", tr: "сэнд", ru: "отправлять", example: "Send me a message." },
+      { en: "share", tr: "шэа", ru: "делиться", example: "Share this with friends." },
+      { en: "show", tr: "шоу", ru: "показывать", example: "Show me the map." },
+      { en: "sing", tr: "синг", ru: "петь", example: "She sings beautifully." },
+      { en: "spend", tr: "спэнд", ru: "тратить / проводить (время)", example: "I spend weekends at home." },
+      { en: "stay", tr: "стэй", ru: "оставаться", example: "Stay here." },
+      { en: "teach", tr: "тич", ru: "учить / преподавать", example: "She teaches English." },
+      { en: "tell", tr: "тэл", ru: "рассказывать / говорить", example: "Tell me a story." },
+      { en: "throw", tr: "сроу", ru: "бросать / кидать", example: "Throw the ball." },
+      { en: "touch", tr: "тач", ru: "трогать / касаться", example: "Don't touch that." },
+      { en: "turn", tr: "тёрн", ru: "поворачивать", example: "Turn right at the corner." },
+      { en: "understand", tr: "андэстэнд", ru: "понимать", example: "I understand now." },
+      { en: "use", tr: "юз", ru: "использовать", example: "Use a dictionary." },
+      { en: "visit", tr: "визит", ru: "посещать", example: "I visit my grandma." },
+      { en: "wait", tr: "уэйт", ru: "ждать", example: "Wait for me." },
+      { en: "wake", tr: "уэйк", ru: "просыпаться / будить", example: "I wake up at 7." },
+      { en: "wash", tr: "уош", ru: "мыть / стирать", example: "Wash your hands." },
+      { en: "watch", tr: "уотч", ru: "смотреть / наблюдать", example: "Watch this video." },
+      { en: "wear", tr: "уэа", ru: "носить (одежду)", example: "She wears a hat." },
+      { en: "win", tr: "уин", ru: "побеждать / выигрывать", example: "Our team will win." },
+      { en: "wish", tr: "уиш", ru: "желать / хотеть", example: "I wish you luck." },
+      { en: "wonder", tr: "уандэ", ru: "удивляться / интересоваться", example: "I wonder why." },
+      { en: "worry", tr: "уари", ru: "беспокоиться", example: "Don't worry." },
+      { en: "wrong", tr: "ронг", ru: "неправильный", example: "The answer is wrong." },
+      { en: "usually", tr: "южуэли", ru: "обычно", example: "I usually walk to work." },
+      { en: "sometimes", tr: "самтаймз", ru: "иногда", example: "Sometimes I read at night." },
+      { en: "always", tr: "олуэйз", ru: "всегда", example: "She is always on time." },
+      { en: "never", tr: "нэвэ", ru: "никогда", example: "I never eat meat." },
+      { en: "already", tr: "олрэди", ru: "уже", example: "I have already finished." },
+      { en: "still", tr: "стил", ru: "всё ещё", example: "He is still sleeping." },
+      { en: "enough", tr: "инаф", ru: "достаточно", example: "That's enough." },
+      { en: "together", tr: "тугэзэ", ru: "вместе", example: "Let's go together." },
+      { en: "between", tr: "битуин", ru: "между", example: "Between you and me." },
+      { en: "during", tr: "дьюринг", ru: "во время", example: "During the lesson." },
+      { en: "without", tr: "уизаут", ru: "без", example: "Coffee without sugar." },
+      { en: "also", tr: "олсоу", ru: "тоже / также", example: "I also like jazz." },
+      { en: "perhaps", tr: "пэхэпс", ru: "возможно / может быть", example: "Perhaps tomorrow." },
+      { en: "almost", tr: "олмоуст", ru: "почти", example: "I'm almost ready." },
+    ],
+  },
+  {
+    title: "A2 · Pre-Intermediate",
+    icon: "🌳",
+    level: "A2",
+    color: "#22D3EE",
+    words: [
+      { en: "accept", tr: "эксэпт", ru: "принимать", example: "I accept your invitation." },
+      { en: "achieve", tr: "эчив", ru: "достигать / добиваться", example: "She achieved her goal." },
+      { en: "actually", tr: "экчуэли", ru: "на самом деле", example: "Actually, I disagree." },
+      { en: "add", tr: "эд", ru: "добавлять", example: "Add some salt." },
+      { en: "advice", tr: "эдвайс", ru: "совет", example: "Thank you for your advice." },
+      { en: "afraid", tr: "эфрэйд", ru: "испуганный / бояться", example: "I'm afraid of spiders." },
+      { en: "allow", tr: "элау", ru: "разрешать / позволять", example: "Smoking is not allowed here." },
+      { en: "amount", tr: "эмаунт", ru: "количество / сумма", example: "A large amount of money." },
+      { en: "apologize", tr: "эполоджайз", ru: "извиняться", example: "I apologize for the delay." },
+      { en: "appear", tr: "эпиэ", ru: "появляться / казаться", example: "He appeared at the door." },
+      { en: "apply", tr: "эплай", ru: "подавать заявку / применять", example: "I applied for the job." },
+      { en: "arrange", tr: "эрэйндж", ru: "организовать / устроить", example: "Let me arrange a meeting." },
+      { en: "attend", tr: "этэнд", ru: "посещать / присутствовать", example: "Will you attend the meeting?" },
+      { en: "available", tr: "эвэйлэбл", ru: "доступный / свободный", example: "Is this seat available?" },
+      { en: "avoid", tr: "эвойд", ru: "избегать", example: "Avoid the city center." },
+      { en: "borrow", tr: "бороу", ru: "брать взаймы", example: "Can I borrow your pen?" },
+      { en: "cancel", tr: "кэнсл", ru: "отменять", example: "The flight was cancelled." },
+      { en: "cause", tr: "коз", ru: "причина / вызывать", example: "What caused the problem?" },
+      { en: "certain", tr: "сёртн", ru: "уверенный / определённый", example: "I'm not certain about it." },
+      { en: "compare", tr: "компэа", ru: "сравнивать", example: "Compare prices before buying." },
+      { en: "complain", tr: "комплэйн", ru: "жаловаться", example: "He always complains." },
+      { en: "connect", tr: "конэкт", ru: "соединять / подключать", example: "Connect to Wi-Fi." },
+      { en: "consider", tr: "консидэ", ru: "рассматривать / считать", example: "Consider this option." },
+      { en: "contain", tr: "контэйн", ru: "содержать", example: "The box contains books." },
+      { en: "continue", tr: "континью", ru: "продолжать", example: "Please continue." },
+      { en: "create", tr: "криэйт", ru: "создавать", example: "She created a website." },
+      { en: "cross", tr: "крос", ru: "пересекать / крест", example: "Cross the road carefully." },
+      { en: "damage", tr: "дэмидж", ru: "ущерб / повреждать", example: "The storm caused damage." },
+      { en: "deal", tr: "дил", ru: "сделка / иметь дело", example: "It's a good deal." },
+      { en: "delay", tr: "дилэй", ru: "задержка / задерживать", example: "The train has a delay." },
+      { en: "deliver", tr: "диливэ", ru: "доставлять", example: "We deliver on Mondays." },
+      { en: "demand", tr: "диманд", ru: "требование / спрос", example: "Demand is growing." },
+      { en: "depend", tr: "дипэнд", ru: "зависеть", example: "It depends on the weather." },
+      { en: "develop", tr: "дивэлоп", ru: "развивать(ся)", example: "The city is developing fast." },
+      { en: "disappear", tr: "дисэпиэ", ru: "исчезать", example: "The cat disappeared." },
+      { en: "discover", tr: "дискавэ", ru: "обнаруживать / открывать", example: "They discovered a new species." },
+      { en: "discuss", tr: "дискас", ru: "обсуждать", example: "Let's discuss the plan." },
+      { en: "doubt", tr: "даут", ru: "сомневаться / сомнение", example: "I have no doubt." },
+      { en: "earn", tr: "ёрн", ru: "зарабатывать", example: "She earns a good salary." },
+      { en: "effect", tr: "ифэкт", ru: "эффект / воздействие", example: "The effect was immediate." },
+      { en: "encourage", tr: "инкаридж", ru: "поощрять / вдохновлять", example: "I encourage you to try." },
+      { en: "environment", tr: "инвайронмэнт", ru: "окружающая среда", example: "Protect the environment." },
+      { en: "especially", tr: "испэшэли", ru: "особенно", example: "I like fruit, especially mango." },
+      { en: "eventually", tr: "ивэнчуэли", ru: "в конце концов", example: "He eventually agreed." },
+      { en: "exactly", tr: "игзэктли", ru: "точно / именно", example: "That's exactly right." },
+      { en: "except", tr: "иксэпт", ru: "кроме / за исключением", example: "Everyone except Tom came." },
+      { en: "exchange", tr: "иксчэйндж", ru: "обмен / обменивать", example: "Exchange rate is high." },
+      { en: "exist", tr: "игзист", ru: "существовать", example: "Does life exist on Mars?" },
+      { en: "expect", tr: "икспэкт", ru: "ожидать", example: "I didn't expect this." },
+      { en: "experience", tr: "икспириэнс", ru: "опыт / испытывать", example: "She has a lot of experience." },
+      { en: "express", tr: "икспрэс", ru: "выражать / экспресс", example: "Express your opinion." },
+      { en: "fail", tr: "фэйл", ru: "терпеть неудачу", example: "Don't be afraid to fail." },
+      { en: "hire", tr: "хайэ", ru: "нанимать", example: "We need to hire more staff." },
+      { en: "imagine", tr: "имэджин", ru: "представлять / воображать", example: "Imagine a perfect world." },
+      { en: "improve", tr: "импрув", ru: "улучшать(ся)", example: "My English is improving." },
+      { en: "include", tr: "инклуд", ru: "включать (в себя)", example: "The price includes breakfast." },
+      { en: "increase", tr: "инкрис", ru: "увеличивать(ся) / рост", example: "Prices increased by 10%." },
+      { en: "instead", tr: "инстэд", ru: "вместо этого", example: "I'll have tea instead." },
+      { en: "introduce", tr: "интродьюс", ru: "представлять / вводить", example: "Let me introduce myself." },
+      { en: "invest", tr: "инвэст", ru: "инвестировать", example: "Invest in education." },
+      { en: "involve", tr: "инволв", ru: "вовлекать / включать", example: "The job involves travel." },
+      { en: "lack", tr: "лэк", ru: "недостаток / не хватать", example: "There is a lack of time." },
+      { en: "manage", tr: "мэнидж", ru: "управлять / справляться", example: "She manages the team." },
+      { en: "mention", tr: "мэншн", ru: "упоминать", example: "He mentioned your name." },
+      { en: "miss", tr: "мис", ru: "скучать / пропускать", example: "I miss my family." },
+      { en: "mix", tr: "микс", ru: "смешивать / смесь", example: "Mix the ingredients." },
+      { en: "necessary", tr: "нэсэсэри", ru: "необходимый", example: "It's not necessary." },
+      { en: "obtain", tr: "обтэйн", ru: "получать / приобретать", example: "I obtained a visa." },
+      { en: "obvious", tr: "обвиэс", ru: "очевидный", example: "The answer is obvious." },
+      { en: "occur", tr: "окё", ru: "происходить / случаться", example: "Earthquakes occur often here." },
+      { en: "operate", tr: "опэрэйт", ru: "работать / управлять", example: "The machine operates automatically." },
+      { en: "opportunity", tr: "опэтьюнити", ru: "возможность", example: "A great opportunity." },
+      { en: "organize", tr: "органайз", ru: "организовывать", example: "She organized the event." },
+      { en: "otherwise", tr: "азэуайз", ru: "иначе / в противном случае", example: "Hurry up, otherwise we'll be late." },
+      { en: "owe", tr: "оу", ru: "быть должным", example: "I owe you $20." },
+      { en: "perform", tr: "пэфом", ru: "выполнять / выступать", example: "The team performed well." },
+      { en: "pleasant", tr: "плэзнт", ru: "приятный", example: "A pleasant surprise." },
+      { en: "prefer", tr: "прифё", ru: "предпочитать", example: "I prefer tea to coffee." },
+      { en: "prevent", tr: "привэнт", ru: "предотвращать", example: "How can we prevent this?" },
+      { en: "produce", tr: "продьюс", ru: "производить", example: "The factory produces cars." },
+      { en: "promise", tr: "промис", ru: "обещание / обещать", example: "Keep your promise." },
+      { en: "protect", tr: "протэкт", ru: "защищать", example: "We must protect nature." },
+      { en: "provide", tr: "провайд", ru: "предоставлять / обеспечивать", example: "The hotel provides Wi-Fi." },
+      { en: "realize", tr: "риэлайз", ru: "осознавать / понимать", example: "I realized my mistake." },
+      { en: "receive", tr: "рисив", ru: "получать", example: "I received your email." },
+      { en: "recognize", tr: "рэкогнайз", ru: "узнавать / признавать", example: "I didn't recognize her." },
+      { en: "recommend", tr: "рэкомэнд", ru: "рекомендовать", example: "I recommend this restaurant." },
+      { en: "reduce", tr: "ридьюс", ru: "уменьшать / снижать", example: "We need to reduce costs." },
+      { en: "refuse", tr: "рифьюз", ru: "отказываться", example: "She refused the offer." },
+      { en: "regret", tr: "ригрэт", ru: "сожалеть", example: "I regret my decision." },
+      { en: "relate", tr: "рилэйт", ru: "связывать / относиться", example: "How does this relate to the topic?" },
+      { en: "release", tr: "рилис", ru: "выпускать / освобождать", example: "They released a new version." },
+      { en: "remain", tr: "римэйн", ru: "оставаться", example: "The situation remains unchanged." },
+      { en: "remove", tr: "римув", ru: "удалять / убирать", example: "Remove the old files." },
+      { en: "replace", tr: "риплэйс", ru: "заменять", example: "Replace the battery." },
+      { en: "require", tr: "рикуайэ", ru: "требовать", example: "This requires attention." },
+      { en: "respect", tr: "риспэкт", ru: "уважать / уважение", example: "I respect your opinion." },
+      { en: "responsible", tr: "риспонсибл", ru: "ответственный", example: "Who is responsible?" },
+      { en: "separate", tr: "сэпэрэйт", ru: "разделять / отдельный", example: "Separate the colors." },
+      { en: "suggest", tr: "сэджэст", ru: "предлагать / предполагать", example: "I suggest we wait." },
+      { en: "supply", tr: "сэплай", ru: "снабжать / запас", example: "Supply exceeds demand." },
+    ],
+  },
+  {
+    title: "B1 · Intermediate",
+    icon: "🌲",
+    level: "B1",
+    color: "#60A5FA",
+    words: [
+      { en: "accomplish", tr: "экомплиш", ru: "выполнять / достигать", example: "We accomplished our mission." },
+      { en: "acknowledge", tr: "экнолидж", ru: "признавать / подтверждать", example: "He acknowledged the problem." },
+      { en: "acquire", tr: "экуайэ", ru: "приобретать / получать", example: "She acquired new skills." },
+      { en: "adapt", tr: "эдэпт", ru: "адаптировать(ся)", example: "You must adapt to changes." },
+      { en: "adequate", tr: "эдикуэт", ru: "достаточный / адекватный", example: "The budget is adequate." },
+      { en: "adjust", tr: "эджаст", ru: "регулировать / приспосабливать", example: "Adjust the settings." },
+      { en: "afford", tr: "эфорд", ru: "позволить себе", example: "I can't afford this car." },
+      { en: "alternative", tr: "олтёрнэтив", ru: "альтернатива / альтернативный", example: "Is there an alternative?" },
+      { en: "annual", tr: "эньюэл", ru: "годовой / ежегодный", example: "The annual report is ready." },
+      { en: "apparent", tr: "эпэрэнт", ru: "очевидный / явный", example: "It was apparent to everyone." },
+      { en: "approach", tr: "эпроуч", ru: "подход / приближаться", example: "A new approach is needed." },
+      { en: "appropriate", tr: "эпроуприэт", ru: "подходящий / уместный", example: "This is not appropriate." },
+      { en: "approve", tr: "эпрув", ru: "одобрять / утверждать", example: "The board approved the budget." },
+      { en: "aspect", tr: "эспэкт", ru: "аспект / сторона", example: "Consider every aspect." },
+      { en: "assess", tr: "эсэс", ru: "оценивать", example: "We need to assess the risks." },
+      { en: "assign", tr: "эсайн", ru: "назначать / поручать", example: "I was assigned to the project." },
+      { en: "assist", tr: "эсист", ru: "помогать / содействовать", example: "Can I assist you?" },
+      { en: "assume", tr: "эсьюм", ru: "предполагать / допускать", example: "Don't assume anything." },
+      { en: "attempt", tr: "этэмпт", ru: "попытка / пытаться", example: "My first attempt failed." },
+      { en: "attitude", tr: "этитьюд", ru: "отношение / позиция", example: "A positive attitude helps." },
+      { en: "authority", tr: "осорити", ru: "власть / орган / авторитет", example: "The local authority decided." },
+      { en: "aware", tr: "эуэа", ru: "осведомлённый / в курсе", example: "Are you aware of the changes?" },
+      { en: "ban", tr: "бэн", ru: "запрещать / запрет", example: "Smoking is banned indoors." },
+      { en: "benefit", tr: "бэнифит", ru: "выгода / пособие", example: "The new policy benefits workers." },
+      { en: "bound", tr: "баунд", ru: "обязанный / направляющийся", example: "We are bound by the contract." },
+      { en: "capacity", tr: "кэпэсити", ru: "мощность / вместимость", example: "The stadium has a capacity of 50,000." },
+      { en: "challenge", tr: "чэлиндж", ru: "вызов / оспаривать", example: "This is a real challenge." },
+      { en: "circumstances", tr: "сёркэмстэнсиз", ru: "обстоятельства", example: "Under no circumstances." },
+      { en: "claim", tr: "клэйм", ru: "утверждать / претензия", example: "He claims to be an expert." },
+      { en: "colleague", tr: "колиг", ru: "коллега", example: "My colleague helped me." },
+      { en: "commit", tr: "комит", ru: "совершать / обязываться", example: "Commit to the deadline." },
+      { en: "communicate", tr: "комьюникэйт", ru: "общаться", example: "Communicate your ideas clearly." },
+      { en: "compete", tr: "компит", ru: "конкурировать / соревноваться", example: "Companies compete for customers." },
+      { en: "confident", tr: "конфидэнт", ru: "уверенный", example: "She felt confident about the exam." },
+      { en: "confirm", tr: "конфёрм", ru: "подтверждать", example: "Please confirm the reservation." },
+      { en: "consequence", tr: "консикуэнс", ru: "последствие", example: "Consider the consequences." },
+      { en: "consist", tr: "консист", ru: "состоять (из)", example: "The team consists of five people." },
+      { en: "constant", tr: "констэнт", ru: "постоянный", example: "Constant change is the norm." },
+      { en: "construct", tr: "констракт", ru: "строить / конструировать", example: "They constructed a bridge." },
+      { en: "consume", tr: "консьюм", ru: "потреблять", example: "We consume too much energy." },
+      { en: "contribute", tr: "контрибьют", ru: "вносить вклад", example: "Everyone should contribute." },
+      { en: "convince", tr: "конвинс", ru: "убеждать", example: "I tried to convince her." },
+      { en: "crucial", tr: "крушл", ru: "решающий / крайне важный", example: "Timing is crucial." },
+      { en: "decline", tr: "диклайн", ru: "снижаться / отклонять", example: "Sales declined by 20%." },
+      { en: "demonstrate", tr: "дэмонстрэйт", ru: "демонстрировать", example: "The data demonstrates a trend." },
+      { en: "despite", tr: "диспайт", ru: "несмотря на", example: "Despite the rain, we went out." },
+      { en: "determine", tr: "дитёрмин", ru: "определять / устанавливать", example: "We need to determine the cause." },
+      { en: "disappoint", tr: "дисэпойнт", ru: "разочаровывать", example: "The results were disappointing." },
+      { en: "distinct", tr: "дистинкт", ru: "отчётливый / отдельный", example: "Two distinct categories." },
+      { en: "distribute", tr: "дистрибьют", ru: "распределять", example: "Distribute the resources evenly." },
+      { en: "domestic", tr: "домэстик", ru: "внутренний / домашний", example: "Domestic demand is strong." },
+      { en: "economy", tr: "икономи", ru: "экономика", example: "The economy is recovering." },
+      { en: "effective", tr: "ифэктив", ru: "эффективный / действенный", example: "An effective strategy." },
+      { en: "efficient", tr: "ифишнт", ru: "эффективный (экономный)", example: "An energy-efficient system." },
+      { en: "eliminate", tr: "илиминэйт", ru: "устранять / исключать", example: "Eliminate unnecessary costs." },
+      { en: "emerge", tr: "имёрдж", ru: "появляться / возникать", example: "New challenges emerged." },
+      { en: "emphasis", tr: "эмфэсис", ru: "акцент / упор", example: "The emphasis is on quality." },
+      { en: "enable", tr: "инэйбл", ru: "позволять / давать возможность", example: "Technology enables remote work." },
+      { en: "ensure", tr: "иншуэ", ru: "обеспечивать / гарантировать", example: "Ensure quality at every step." },
+      { en: "establish", tr: "истэблиш", ru: "учреждать / устанавливать", example: "The company was established in 1990." },
+      { en: "estimate", tr: "эстимэйт", ru: "оценка / оценивать (примерно)", example: "Our estimate was too low." },
+      { en: "evaluate", tr: "ивэльюэйт", ru: "оценивать (качество)", example: "Evaluate the performance." },
+      { en: "evidence", tr: "эвидэнс", ru: "доказательства", example: "There is no evidence." },
+      { en: "evolve", tr: "иволв", ru: "эволюционировать / развиваться", example: "Markets evolve over time." },
+      { en: "exceed", tr: "иксид", ru: "превышать", example: "Revenue exceeded expectations." },
+      { en: "expand", tr: "икспэнд", ru: "расширять(ся)", example: "The company is expanding." },
+      { en: "expose", tr: "икспоуз", ru: "разоблачать / подвергать", example: "The report exposed corruption." },
+      { en: "extend", tr: "икстэнд", ru: "расширять / продлевать", example: "We extended the deadline." },
+      { en: "extensive", tr: "икстэнсив", ru: "обширный / масштабный", example: "An extensive review." },
+      { en: "factor", tr: "фэктэ", ru: "фактор", example: "Cost is a key factor." },
+      { en: "feature", tr: "фичэ", ru: "функция / особенность", example: "A key feature of the app." },
+      { en: "focus", tr: "фоукэс", ru: "фокус / сосредоточить", example: "Focus on the main issue." },
+      { en: "former", tr: "формэ", ru: "бывший / прежний", example: "The former president." },
+      { en: "gain", tr: "гэйн", ru: "приобретать / прирост", example: "She gained valuable experience." },
+      { en: "generate", tr: "джэнэрэйт", ru: "генерировать / создавать", example: "Wind farms generate electricity." },
+      { en: "indicate", tr: "индикэйт", ru: "указывать / свидетельствовать", example: "Data indicates a slowdown." },
+      { en: "influence", tr: "инфлюэнс", ru: "влияние / влиять", example: "He has great influence." },
+      { en: "initial", tr: "инишл", ru: "начальный / первоначальный", example: "The initial plan changed." },
+      { en: "instance", tr: "инстэнс", ru: "случай / пример", example: "For instance, consider this." },
+      { en: "launch", tr: "лонч", ru: "запускать / запуск", example: "We launched the product." },
+      { en: "maintain", tr: "мэйнтэйн", ru: "поддерживать / обслуживать", example: "Maintain high standards." },
+      { en: "major", tr: "мэйджэ", ru: "крупный / основной", example: "A major achievement." },
+      { en: "minor", tr: "майнэ", ru: "незначительный", example: "A minor issue." },
+      { en: "negotiate", tr: "нигоушиэйт", ru: "вести переговоры", example: "We negotiated the terms." },
+      { en: "objective", tr: "обджэктив", ru: "цель / объективный", example: "Our main objective is growth." },
+      { en: "obtain", tr: "обтэйн", ru: "получать / добиваться", example: "I obtained the permit." },
+      { en: "outcome", tr: "ауткам", ru: "результат / исход", example: "The outcome was positive." },
+      { en: "overall", tr: "оувэрол", ru: "общий / в целом", example: "Overall performance improved." },
+      { en: "participate", tr: "партисипэйт", ru: "участвовать", example: "Everyone can participate." },
+      { en: "perceive", tr: "пэсив", ru: "воспринимать", example: "The change was perceived as positive." },
+      { en: "permit", tr: "пэмит", ru: "разрешать / разрешение", example: "No photography is permitted." },
+      { en: "potential", tr: "потэншл", ru: "потенциал / потенциальный", example: "Great potential for growth." },
+      { en: "previous", tr: "привиэс", ru: "предыдущий", example: "In the previous quarter." },
+      { en: "principle", tr: "принсипл", ru: "принцип", example: "A matter of principle." },
+      { en: "priority", tr: "прайорити", ru: "приоритет", example: "Safety is our top priority." },
+      { en: "procedure", tr: "просиджэ", ru: "процедура", example: "Follow the standard procedure." },
+      { en: "significant", tr: "сигнификэнт", ru: "значительный / существенный", example: "A significant improvement." },
+      { en: "strategy", tr: "стрэтэджи", ru: "стратегия", example: "We revised our strategy." },
+      { en: "sufficient", tr: "сэфишнт", ru: "достаточный", example: "Sufficient evidence was found." },
+      { en: "trend", tr: "трэнд", ru: "тенденция / тренд", example: "A growing trend." },
+    ],
+  },
+  {
+    title: "B2 · Upper-Intermediate",
+    icon: "🏔️",
+    level: "B2",
+    color: "#818CF8",
+    words: [
+      { en: "abolish", tr: "эболиш", ru: "отменять / упразднять", example: "They abolished the old law." },
+      { en: "abstract", tr: "эбстрэкт", ru: "абстрактный / аннотация", example: "An abstract concept." },
+      { en: "accumulate", tr: "экьюмьюлэйт", ru: "накапливать(ся)", example: "Debt has accumulated over years." },
+      { en: "advocate", tr: "эдвокэт", ru: "отстаивать / сторонник", example: "She advocates for reform." },
+      { en: "allocate", tr: "элокэйт", ru: "распределять / выделять", example: "Allocate resources wisely." },
+      { en: "ambiguous", tr: "эмбигьюэс", ru: "неоднозначный / двусмысленный", example: "The results are ambiguous." },
+      { en: "anticipate", tr: "энтисипэйт", ru: "ожидать / предвидеть", example: "We anticipate strong demand." },
+      { en: "bilateral", tr: "байлэтэрэл", ru: "двусторонний", example: "Bilateral trade talks resumed." },
+      { en: "breach", tr: "брич", ru: "нарушение / брешь", example: "A breach of contract occurred." },
+      { en: "bureaucracy", tr: "бюрокрэси", ru: "бюрократия", example: "Bureaucracy slows everything down." },
+      { en: "comply", tr: "комплай", ru: "соблюдать / подчиняться", example: "Companies must comply with regulations." },
+      { en: "comprehensive", tr: "комприхэнсив", ru: "всеобъемлющий / комплексный", example: "A comprehensive report." },
+      { en: "compromise", tr: "компромайз", ru: "компромисс / идти на компромисс", example: "A compromise was reached." },
+      { en: "conceive", tr: "консив", ru: "задумывать / понимать", example: "The idea was conceived in 2015." },
+      { en: "concurrent", tr: "конкарэнт", ru: "одновременный / параллельный", example: "Concurrent processes run at once." },
+      { en: "constraint", tr: "констрэйнт", ru: "ограничение", example: "Budget constraints limit options." },
+      { en: "contemplate", tr: "контэмплэйт", ru: "размышлять / обдумывать", example: "I need time to contemplate this." },
+      { en: "controversy", tr: "контровёси", ru: "спор / полемика", example: "The decision sparked controversy." },
+      { en: "conventional", tr: "конвэншнл", ru: "традиционный / обычный", example: "A conventional approach." },
+      { en: "correlation", tr: "корэлэйшн", ru: "корреляция / взаимосвязь", example: "Correlation does not imply causation." },
+      { en: "counterpart", tr: "каунтэпарт", ru: "визави / аналог", example: "Our counterpart proposed new terms." },
+      { en: "credible", tr: "крэдибл", ru: "достоверный / заслуживающий доверия", example: "A credible source." },
+      { en: "criterion", tr: "крайтириэн", ru: "критерий", example: "What criteria were used?" },
+      { en: "crucial", tr: "крушл", ru: "решающий / ключевой", example: "A crucial decision." },
+      { en: "currency", tr: "карэнси", ru: "валюта", example: "Foreign currency exchange." },
+      { en: "deficit", tr: "дэфисит", ru: "дефицит", example: "The budget deficit widened." },
+      { en: "delegation", tr: "дэлигэйшн", ru: "делегация / делегирование", example: "A trade delegation visited." },
+      { en: "demographic", tr: "дэмогрэфик", ru: "демографический", example: "Demographic trends matter." },
+      { en: "deploy", tr: "диплой", ru: "развёртывать / внедрять", example: "We deploy updates bi-weekly." },
+      { en: "deteriorate", tr: "дитириэрэйт", ru: "ухудшаться", example: "Relations have deteriorated." },
+      { en: "diminish", tr: "диминиш", ru: "уменьшать(ся)", example: "Returns diminish over time." },
+      { en: "disclose", tr: "дисклоуз", ru: "раскрывать / обнародовать", example: "The firm disclosed the data." },
+      { en: "discretion", tr: "дискрэшн", ru: "усмотрение / осмотрительность", example: "At the manager's discretion." },
+      { en: "disparity", tr: "диспэрити", ru: "неравенство / различие", example: "Income disparity is growing." },
+      { en: "disrupt", tr: "дисрапт", ru: "нарушать / подрывать", example: "Technology disrupted the industry." },
+      { en: "diverse", tr: "дайвёрс", ru: "разнообразный", example: "A diverse portfolio." },
+      { en: "divert", tr: "дайвёрт", ru: "перенаправлять / отвлекать", example: "Funds were diverted elsewhere." },
+      { en: "dominant", tr: "доминэнт", ru: "доминирующий / преобладающий", example: "The dominant player in the market." },
+      { en: "drastically", tr: "дрэстикэли", ru: "резко / радикально", example: "Costs were drastically reduced." },
+      { en: "eligible", tr: "элиджибл", ru: "имеющий право / подходящий", example: "She is eligible for the grant." },
+      { en: "embrace", tr: "имбрэйс", ru: "принимать / охватывать / обнимать", example: "Embrace new technology." },
+      { en: "enforce", tr: "инфорс", ru: "обеспечивать соблюдение", example: "Enforce the regulations." },
+      { en: "enhance", tr: "инханс", ru: "усиливать / улучшать", example: "Enhance the user experience." },
+      { en: "equity", tr: "эквити", ru: "собственный капитал / справедливость", example: "Return on equity improved." },
+      { en: "erode", tr: "ироуд", ru: "разрушать / подтачивать", example: "Inflation erodes purchasing power." },
+      { en: "escalate", tr: "эскэлэйт", ru: "обострять(ся) / эскалировать", example: "Tensions escalated quickly." },
+      { en: "exploit", tr: "иксплойт", ru: "использовать / эксплуатировать", example: "Exploit market opportunities." },
+      { en: "fiscal", tr: "фискэл", ru: "фискальный / бюджетный", example: "Fiscal policy was tightened." },
+      { en: "fluctuate", tr: "флакчуэйт", ru: "колебаться", example: "Prices fluctuate daily." },
+      { en: "forecast", tr: "форкаст", ru: "прогноз / прогнозировать", example: "The GDP forecast was revised." },
+      { en: "formulate", tr: "формьюлэйт", ru: "формулировать", example: "Formulate a clear strategy." },
+      { en: "framework", tr: "фрэймуёрк", ru: "рамка / структура / концепция", example: "A regulatory framework." },
+      { en: "fundamental", tr: "фандэмэнтл", ru: "фундаментальный / основной", example: "A fundamental change." },
+      { en: "hedge", tr: "хэдж", ru: "хеджировать / страховать", example: "Hedge against currency risk." },
+      { en: "highlight", tr: "хайлайт", ru: "подчёркивать / выделять", example: "Highlight the key findings." },
+      { en: "implement", tr: "имплимэнт", ru: "внедрять / реализовывать", example: "Implement the new policy." },
+      { en: "impose", tr: "импоуз", ru: "навязывать / налагать", example: "New taxes were imposed." },
+      { en: "incentive", tr: "инсэнтив", ru: "стимул / поощрение", example: "Tax incentives attract investors." },
+      { en: "incorporate", tr: "инкорпорэйт", ru: "включать / интегрировать", example: "Incorporate feedback into the design." },
+      { en: "infrastructure", tr: "инфрэстракчэ", ru: "инфраструктура", example: "Invest in infrastructure." },
+      { en: "inherent", tr: "инхирэнт", ru: "присущий / неотъемлемый", example: "Risk is inherent in any investment." },
+      { en: "integrate", tr: "интигрэйт", ru: "интегрировать", example: "Integrate the new system." },
+      { en: "intervention", tr: "интэвэншн", ru: "вмешательство", example: "Government intervention was needed." },
+      { en: "justify", tr: "джастифай", ru: "оправдывать / обосновывать", example: "Justify the expense." },
+      { en: "legitimate", tr: "лиджитимэт", ru: "законный / обоснованный", example: "A legitimate concern." },
+      { en: "leverage", tr: "лэвэридж", ru: "рычаг / кредитное плечо / использовать", example: "Leverage existing data." },
+      { en: "liable", tr: "лайэбл", ru: "ответственный / подверженный", example: "The company is liable for damages." },
+      { en: "mandate", tr: "мэндэйт", ru: "мандат / полномочия / обязывать", example: "The mandate was renewed." },
+      { en: "margin", tr: "маджин", ru: "маржа / поля / запас", example: "Profit margins are thin." },
+      { en: "mechanism", tr: "мэкэнизм", ru: "механизм", example: "The transmission mechanism." },
+      { en: "mitigate", tr: "митигэйт", ru: "смягчать / уменьшать", example: "Mitigate the risks." },
+      { en: "monetary", tr: "манитэри", ru: "денежно-кредитный / монетарный", example: "Monetary policy was tightened." },
+      { en: "monitor", tr: "монитэ", ru: "контролировать / отслеживать", example: "Monitor the progress." },
+      { en: "mortgage", tr: "могидж", ru: "ипотека", example: "Mortgage rates are rising." },
+      { en: "offset", tr: "офсэт", ru: "компенсировать / смещение", example: "Gains offset the losses." },
+      { en: "perceive", tr: "пэсив", ru: "воспринимать / осознавать", example: "The policy was perceived as unfair." },
+      { en: "persistent", tr: "пэсистэнт", ru: "постоянный / настойчивый", example: "Persistent inflation worries economists." },
+      { en: "phenomenon", tr: "финоминон", ru: "явление / феномен", example: "A global phenomenon." },
+      { en: "portfolio", tr: "потфолиоу", ru: "портфель (инвестиционный)", example: "Diversify your portfolio." },
+      { en: "pragmatic", tr: "прэгмэтик", ru: "прагматичный", example: "A pragmatic approach." },
+      { en: "preliminary", tr: "прилиминэри", ru: "предварительный", example: "Preliminary results are promising." },
+      { en: "prevalent", tr: "прэвэлэнт", ru: "преобладающий / распространённый", example: "Corruption is prevalent." },
+      { en: "procurement", tr: "прокьюэмэнт", ru: "закупки", example: "Procurement costs rose 12%." },
+      { en: "prohibit", tr: "прохибит", ru: "запрещать", example: "The law prohibits this." },
+      { en: "prospect", tr: "проспэкт", ru: "перспектива / вероятность", example: "Economic prospects improved." },
+      { en: "rationale", tr: "рэшэнал", ru: "обоснование / логическое основание", example: "What is the rationale?" },
+      { en: "recession", tr: "рисэшн", ru: "рецессия / спад", example: "The economy entered a recession." },
+      { en: "reform", tr: "рифом", ru: "реформа / реформировать", example: "Tax reform is overdue." },
+      { en: "regulate", tr: "рэгьюлэйт", ru: "регулировать", example: "The government regulates the market." },
+      { en: "reinforce", tr: "риинфорс", ru: "подкреплять / усиливать", example: "Results reinforce our view." },
+      { en: "resilient", tr: "ризилиэнт", ru: "устойчивый / стойкий", example: "The economy proved resilient." },
+      { en: "revenue", tr: "рэвэнью", ru: "выручка / доход", example: "Annual revenue exceeded targets." },
+      { en: "scrutiny", tr: "скрутини", ru: "тщательное изучение", example: "The plan is under scrutiny." },
+      { en: "simulate", tr: "симьюлэйт", ru: "моделировать / имитировать", example: "Simulate the scenario." },
+      { en: "sophisticated", tr: "софистикэйтид", ru: "сложный / изощрённый", example: "A sophisticated model." },
+      { en: "specify", tr: "спэсифай", ru: "уточнять / определять", example: "Specify the requirements." },
+      { en: "stimulus", tr: "стимьюлэс", ru: "стимул / стимулирование", example: "Fiscal stimulus boosted spending." },
+      { en: "substantial", tr: "сэбстэншл", ru: "существенный / значительный", example: "A substantial increase." },
+      { en: "sustainable", tr: "сэстэйнэбл", ru: "устойчивый / экологичный", example: "Sustainable development goals." },
+      { en: "transparent", tr: "трэнспэрэнт", ru: "прозрачный / транспарентный", example: "A transparent process." },
+    ],
+  },
+  {
+    title: "C1 · Advanced",
+    icon: "⛰️",
+    level: "C1",
+    color: "#C084FC",
+    words: [
+      { en: "abrogate", tr: "эброгэйт", ru: "отменять / аннулировать", example: "The government abrogated the treaty." },
+      { en: "acquiesce", tr: "эквиэс", ru: "молчаливо соглашаться / уступать", example: "The board acquiesced to the demand." },
+      { en: "aggregate demand", tr: "эгригэт диманд", ru: "совокупный спрос", example: "Aggregate demand fell sharply." },
+      { en: "ameliorate", tr: "эмилиорэйт", ru: "улучшать / смягчать", example: "Reforms aimed to ameliorate conditions." },
+      { en: "arbitrage", tr: "арбитраж", ru: "арбитраж", example: "Arbitrage opportunities are rare." },
+      { en: "articulate", tr: "артикьюлэйт", ru: "чётко формулировать / членораздельный", example: "She articulated her position clearly." },
+      { en: "attenuation", tr: "этэньюэйшн", ru: "ослабление / затухание", example: "Measurement error causes attenuation bias." },
+      { en: "austerity", tr: "остэрити", ru: "жёсткая экономия", example: "Austerity measures triggered protests." },
+      { en: "benchmark", tr: "бэнчмарк", ru: "ориентир / эталон / тестировать", example: "Benchmark against best practices." },
+      { en: "calibrate", tr: "кэлибрэйт", ru: "калибровать", example: "Calibrate the model to fit the data." },
+      { en: "capitalization", tr: "кэпитэлайзэйшн", ru: "капитализация", example: "Market capitalization exceeded $1 trillion." },
+      { en: "circumvent", tr: "сёркэмвэнт", ru: "обходить / уклоняться", example: "They tried to circumvent regulations." },
+      { en: "coerce", tr: "коёрс", ru: "принуждать", example: "The regime coerced the opposition." },
+      { en: "cointegration", tr: "коуинтигрэйшн", ru: "коинтеграция", example: "The variables are cointegrated." },
+      { en: "collateral", tr: "колэтэрэл", ru: "залог / обеспечение / побочный", example: "The loan requires collateral." },
+      { en: "commensurate", tr: "комэншурэт", ru: "соразмерный", example: "Salary commensurate with experience." },
+      { en: "compelling", tr: "компэлинг", ru: "убедительный / захватывающий", example: "A compelling argument." },
+      { en: "concomitant", tr: "конкомитэнт", ru: "сопутствующий", example: "Growth brought concomitant costs." },
+      { en: "confounding", tr: "конфаундинг", ru: "смешивающий (фактор)", example: "Confounding variables were controlled for." },
+      { en: "conjecture", tr: "конджэкчэ", ru: "предположение / гипотеза", example: "This remains a conjecture." },
+      { en: "consolidate", tr: "консолидэйт", ru: "объединять / консолидировать", example: "Consolidate the financial statements." },
+      { en: "contingent", tr: "континджэнт", ru: "зависящий от условий", example: "The deal is contingent on approval." },
+      { en: "corroborate", tr: "кэроборэйт", ru: "подтверждать", example: "Evidence corroborates the finding." },
+      { en: "countercyclical", tr: "каунтэсайкликл", ru: "контрциклический", example: "Countercyclical policy smooths the cycle." },
+      { en: "counterfactual", tr: "каунтэфэкчуэл", ru: "контрфактический", example: "The counterfactual was modeled." },
+      { en: "crowding out", tr: "краудинг аут", ru: "эффект вытеснения", example: "Government borrowing may cause crowding out." },
+      { en: "deadweight loss", tr: "дэдуэйт лос", ru: "чистые потери благосостояния", example: "Taxes create deadweight loss." },
+      { en: "delineate", tr: "дилиниэйт", ru: "очерчивать / определять", example: "Delineate the key risk factors." },
+      { en: "deleveraging", tr: "дилэвэриджинг", ru: "сокращение долговой нагрузки", example: "Household deleveraging slowed growth." },
+      { en: "derivative", tr: "дэривэтив", ru: "дериватив / производный", example: "Derivatives amplified systemic risk." },
+      { en: "dichotomy", tr: "дайкотоми", ru: "дихотомия", example: "The dichotomy between theory and practice." },
+      { en: "disbursement", tr: "дисбёрсмэнт", ru: "выплата / перечисление средств", example: "Loan disbursement was delayed." },
+      { en: "disseminate", tr: "дисэминэйт", ru: "распространять", example: "Findings were disseminated widely." },
+      { en: "elucidate", tr: "илюсидэйт", ru: "прояснять / разъяснять", example: "This section elucidates the method." },
+      { en: "empirical", tr: "импирикл", ru: "эмпирический", example: "Empirical evidence supports the theory." },
+      { en: "endogenous", tr: "эндоджинэс", ru: "эндогенный", example: "The variable is endogenous." },
+      { en: "epitomize", tr: "ипитомайз", ru: "олицетворять", example: "She epitomizes professionalism." },
+      { en: "eschew", tr: "исчу", ru: "избегать / чураться", example: "She eschews conventional methods." },
+      { en: "exacerbate", tr: "игзэсэбэйт", ru: "усугублять", example: "Rising rates exacerbate debt burdens." },
+      { en: "exogenous", tr: "экзоджинэс", ru: "экзогенный", example: "An exogenous shock disrupted equilibrium." },
+      { en: "expedite", tr: "экспидайт", ru: "ускорять", example: "Expedite the review process." },
+      { en: "externality", tr: "экстёрнэлити", ru: "экстерналия / внешний эффект", example: "Pollution is a negative externality." },
+      { en: "extrapolate", tr: "икстрэполэйт", ru: "экстраполировать", example: "It is risky to extrapolate from limited data." },
+      { en: "fiduciary", tr: "фидьюшэри", ru: "фидуциарный / доверительный", example: "A fiduciary duty to shareholders." },
+      { en: "forward guidance", tr: "форуэд гайдэнс", ru: "прогнозное руководство ЦБ", example: "Forward guidance anchors expectations." },
+      { en: "galvanize", tr: "гэлвэнайз", ru: "мобилизовать / стимулировать", example: "The crisis galvanized public opinion." },
+      { en: "heterogeneous", tr: "хэтэроджиниэс", ru: "неоднородный / гетерогенный", example: "A heterogeneous sample." },
+      { en: "heteroscedasticity", tr: "хэтэроскэдэстисити", ru: "гетероскедастичность", example: "We test for heteroscedasticity." },
+      { en: "hysteresis", tr: "хистэрисис", ru: "гистерезис", example: "Labor market hysteresis prolonged the downturn." },
+      { en: "idempotent", tr: "айдэмпотэнт", ru: "идемпотентный", example: "The API call should be idempotent." },
+      { en: "impede", tr: "импид", ru: "препятствовать", example: "Bureaucracy impedes innovation." },
+      { en: "inception", tr: "инсэпшн", ru: "начало / зарождение", example: "Since its inception in 2001." },
+      { en: "insolvency", tr: "инсолвэнси", ru: "неплатёжеспособность", example: "The firm faces insolvency." },
+      { en: "juxtapose", tr: "джакстэпоуз", ru: "сопоставлять", example: "Juxtapose the two models." },
+      { en: "liquidity", tr: "ликуидити", ru: "ликвидность", example: "The market lacks liquidity." },
+      { en: "longitudinal", tr: "лонджитьюдинл", ru: "лонгитюдный / продольный", example: "A longitudinal study." },
+      { en: "meticulous", tr: "мэтикьюлэс", ru: "скрупулёзный / дотошный", example: "Meticulous attention to detail." },
+      { en: "moral hazard", tr: "морэл хэзэд", ru: "моральный риск", example: "Bailouts create moral hazard." },
+      { en: "multicollinearity", tr: "малтиколиниэрити", ru: "мультиколлинеарность", example: "Multicollinearity inflates standard errors." },
+      { en: "nascent", tr: "нэйсэнт", ru: "зарождающийся", example: "A nascent industry." },
+      { en: "neutral rate", tr: "ньютрэл рэйт", ru: "нейтральная ставка", example: "Estimates of the neutral rate have fallen." },
+      { en: "nuanced", tr: "ньюанст", ru: "нюансированный", example: "A more nuanced interpretation." },
+      { en: "obviate", tr: "обвиэйт", ru: "устранять / делать ненужным", example: "Automation obviates manual checks." },
+      { en: "paradigm", tr: "пэрэдайм", ru: "парадигма", example: "A paradigm shift occurred." },
+      { en: "parsimonious", tr: "парсимоуниэс", ru: "экономный (о модели)", example: "A parsimonious model is preferred." },
+      { en: "perpetuate", tr: "пэпэчуэйт", ru: "увековечивать / поддерживать", example: "The policy perpetuates inequality." },
+      { en: "pervasive", tr: "пэвэйсив", ru: "повсеместный / всепроникающий", example: "Corruption is pervasive." },
+      { en: "Phillips curve", tr: "филипс кёрв", ru: "кривая Филлипса", example: "The Phillips curve has flattened." },
+      { en: "posit", tr: "позит", ru: "утверждать / постулировать", example: "We posit that the effect is nonlinear." },
+      { en: "preclude", tr: "приклуд", ru: "исключать / не допускать", example: "This does not preclude future changes." },
+      { en: "procyclical", tr: "проусайкликл", ru: "проциклический", example: "Fiscal policy tends to be procyclical." },
+      { en: "proliferate", tr: "пролифэрэйт", ru: "распространяться / множиться", example: "Regulations have proliferated." },
+      { en: "proxy", tr: "прокси", ru: "прокси / заменитель переменной", example: "GDP per capita is a proxy for welfare." },
+      { en: "purchasing power parity", tr: "пёрчэсинг пауэ пэрити", ru: "паритет покупательной способности", example: "PPP-adjusted GDP tells a different story." },
+      { en: "quantitative easing", tr: "куонтитэтив изинг", ru: "количественное смягчение", example: "The central bank launched QE." },
+      { en: "rebut", tr: "рибат", ru: "опровергать", example: "He rebutted every objection." },
+      { en: "refute", tr: "рифьют", ru: "опровергать", example: "The data refute conventional wisdom." },
+      { en: "salient", tr: "сэйлиэнт", ru: "важный / существенный", example: "The salient features of the model." },
+      { en: "secular stagnation", tr: "сэкьюлэ стэгнэйшн", ru: "вековая стагнация", example: "Summers warned of secular stagnation." },
+      { en: "securitization", tr: "сикьюритайзэйшн", ru: "секьюритизация", example: "Mortgage securitization fueled the crisis." },
+      { en: "seminal", tr: "сэминл", ru: "основополагающий", example: "Keynes's seminal work." },
+      { en: "spurious", tr: "спьюриэс", ru: "ложный / мнимый", example: "The correlation may be spurious." },
+      { en: "stagflation", tr: "стэгфлэйшн", ru: "стагфляция", example: "The 1970s were marked by stagflation." },
+      { en: "stationarity", tr: "стэйшнэрити", ru: "стационарность", example: "The series was tested for stationarity." },
+      { en: "sterilization", tr: "стэрилайзэйшн", ru: "стерилизация (денежная)", example: "The central bank sterilized inflows." },
+      { en: "stipulate", tr: "стипьюлэйт", ru: "оговаривать / устанавливать", example: "The contract stipulates a 30-day notice." },
+      { en: "structural deficit", tr: "стракчэрэл дэфисит", ru: "структурный дефицит", example: "The structural deficit persists." },
+      { en: "subpoena", tr: "сэбпинэ", ru: "повестка в суд", example: "The witness received a subpoena." },
+      { en: "substantiate", tr: "сэбстэншиэйт", ru: "обосновать / подкрепить", example: "He failed to substantiate claims." },
+      { en: "superfluous", tr: "сюпёрфлюэс", ru: "излишний / избыточный", example: "Remove superfluous details." },
+      { en: "tangible", tr: "тэнджибл", ru: "ощутимый / осязаемый", example: "Tangible benefits." },
+      { en: "tautology", tr: "тотолоджи", ru: "тавтология", example: "The statement is a tautology." },
+      { en: "transmission mechanism", tr: "трэнсмишн мэкэнизм", ru: "трансмиссионный механизм", example: "The transmission mechanism is impaired." },
+      { en: "truncate", tr: "транкэйт", ru: "усечь / укоротить", example: "The report was truncated." },
+      { en: "ubiquitous", tr: "юбиквитэс", ru: "вездесущий / повсеместный", example: "Smartphones are ubiquitous." },
+      { en: "underpin", tr: "андэпин", ru: "подкреплять / лежать в основе", example: "Theory underpins empirical research." },
+      { en: "unprecedented", tr: "анпрэсидэнтид", ru: "беспрецедентный", example: "An unprecedented level of uncertainty." },
+      { en: "yield curve control", tr: "йилд кёрв контроул", ru: "управление кривой доходности", example: "The BoJ introduced yield curve control." },
+      { en: "adversarial", tr: "эдвэсэриэл", ru: "состязательный / враждебный", example: "An adversarial legal system." },
+      { en: "conflate", tr: "конфлэйт", ru: "смешивать / объединять", example: "Don't conflate correlation with causation." },
+    ],
+  },
+  {
+    title: "C2 · Mastery",
+    icon: "🏆",
+    level: "C2",
+    color: "#F472B6",
+    words: [
+      { en: "abnegate", tr: "эбнигэйт", ru: "отрекаться / отказываться", example: "He abnegated personal ambition for the cause." },
+      { en: "acrimonious", tr: "экримоуниэс", ru: "язвительный / ожесточённый", example: "An acrimonious debate ensued." },
+      { en: "adumbrate", tr: "эдамбрэйт", ru: "набросать / предвосхищать", example: "The paper adumbrates a new theory." },
+      { en: "anachronistic", tr: "энэкронистик", ru: "анахронический", example: "The policy seems anachronistic today." },
+      { en: "antediluvian", tr: "энтидилювиэн", ru: "допотопный / устаревший", example: "An antediluvian approach to regulation." },
+      { en: "antithetical", tr: "энтисэтикл", ru: "противоположный / антагонистичный", example: "Antithetical to free market principles." },
+      { en: "apotheosis", tr: "эпосиоусис", ru: "апофеоз / высшая точка", example: "The apotheosis of central bank independence." },
+      { en: "assiduous", tr: "эсидьюэс", ru: "усердный / прилежный", example: "Assiduous attention to data quality." },
+      { en: "atavistic", tr: "этэвистик", ru: "атавистический", example: "An atavistic response to economic crisis." },
+      { en: "attenuate", tr: "этэньюэйт", ru: "ослаблять / утончать", example: "The signal was attenuated." },
+      { en: "bellicose", tr: "бэликоуз", ru: "воинственный / агрессивный", example: "The bellicose rhetoric alarmed markets." },
+      { en: "bifurcation", tr: "байфэкэйшн", ru: "бифуркация / раздвоение", example: "A bifurcation point in the system." },
+      { en: "calumny", tr: "кэлэмни", ru: "клевета", example: "He was subjected to calumny." },
+      { en: "casuistry", tr: "кэжуистри", ru: "казуистика", example: "Legal casuistry obscured the truth." },
+      { en: "chimera", tr: "кимиэрэ", ru: "химера / несбыточная мечта", example: "Full employment may be a chimera." },
+      { en: "comity", tr: "комити", ru: "вежливость / учтивость", example: "International comity demands cooperation." },
+      { en: "concomitance", tr: "конкомитэнс", ru: "сопутствие / одновременность", example: "The concomitance of inflation and unemployment." },
+      { en: "confiscatory", tr: "конфискэтори", ru: "конфискационный", example: "Confiscatory tax rates." },
+      { en: "contravene", tr: "контрэвин", ru: "нарушать / противоречить", example: "The law contravenes the constitution." },
+      { en: "cosanguinity", tr: "консэнгуинити", ru: "кровное родство", example: "Rules against cosanguinity in governance." },
+      { en: "countervailing", tr: "каунтэвэйлинг", ru: "компенсирующий / противодействующий", example: "Countervailing duties were imposed." },
+      { en: "cupidity", tr: "кьюпидити", ru: "алчность / жадность", example: "Corporate cupidity fueled the crisis." },
+      { en: "defenestrate", tr: "дифэнэстрэйт", ru: "выбросить из окна / уволить резко", example: "The CEO was defenestrated by the board." },
+      { en: "demagogue", tr: "дэмэгог", ru: "демагог", example: "A demagogue exploiting economic fears." },
+      { en: "desideratum", tr: "дизидэрэйтэм", ru: "насущная потребность / желаемое", example: "Price stability is a key desideratum." },
+      { en: "dialectical", tr: "дайэлэктикл", ru: "диалектический", example: "A dialectical approach to policy analysis." },
+      { en: "diaphanous", tr: "дайэфэнэс", ru: "прозрачный / тончайший", example: "The diaphanous logic fell apart under scrutiny." },
+      { en: "didactic", tr: "дайдэктик", ru: "дидактический / поучительный", example: "The paper is overly didactic." },
+      { en: "effete", tr: "ифит", ru: "изнеженный / бесплодный", example: "An effete institutional framework." },
+      { en: "egregious", tr: "игриджэс", ru: "вопиющий", example: "An egregious policy error." },
+      { en: "enervate", tr: "энэвэйт", ru: "ослаблять / лишать сил", example: "The prolonged crisis enervated the workforce." },
+      { en: "epistemological", tr: "ипистэмолоджикл", ru: "эпистемологический", example: "An epistemological challenge for economics." },
+      { en: "equanimity", tr: "эквэнимити", ru: "невозмутимость / хладнокровие", example: "He faced the crisis with equanimity." },
+      { en: "eristic", tr: "эристик", ru: "эристический / спорный ради спора", example: "Eristic argumentation serves no purpose." },
+      { en: "excoriate", tr: "экскориэйт", ru: "резко критиковать / обличать", example: "Critics excoriated the central bank's decision." },
+      { en: "exigent", tr: "экзиджэнт", ru: "неотложный / настоятельный", example: "Exigent fiscal circumstances." },
+      { en: "extemporaneous", tr: "экстэмпорэйниэс", ru: "импровизированный", example: "An extemporaneous response to the crisis." },
+      { en: "febrile", tr: "фибрайл", ru: "лихорадочный", example: "A febrile market reaction." },
+      { en: "fungible", tr: "фанджибл", ru: "взаимозаменяемый", example: "Money is fungible." },
+      { en: "grandiloquent", tr: "грэндилоквэнт", ru: "высокопарный / напыщенный", example: "Grandiloquent promises of reform." },
+      { en: "hegemonic", tr: "хэджимоник", ru: "гегемонистский", example: "A hegemonic monetary order." },
+      { en: "hermetic", tr: "хёрмэтик", ru: "герметичный / закрытый", example: "A hermetic academic discourse." },
+      { en: "heterodox", tr: "хэтэродокс", ru: "гетеродоксный / неортодоксальный", example: "Heterodox economic theories." },
+      { en: "hubris", tr: "хьюбрис", ru: "гордыня / самонадеянность", example: "Institutional hubris preceded the collapse." },
+      { en: "impecunious", tr: "импикьюниэс", ru: "безденежный / неимущий", example: "An impecunious government." },
+      { en: "inimical", tr: "инимикл", ru: "враждебный / неблагоприятный", example: "Conditions inimical to investment." },
+      { en: "insouciance", tr: "инсусиэнс", ru: "беспечность / беззаботность", example: "Market insouciance despite rising risks." },
+      { en: "internecine", tr: "интэнисайн", ru: "междоусобный / братоубийственный", example: "Internecine policy conflicts." },
+      { en: "laconic", tr: "лэконик", ru: "лаконичный", example: "A laconic central bank communiqué." },
+      { en: "legerdemain", tr: "лэджэдэмэйн", ru: "ловкость рук / трюк", example: "Accounting legerdemain concealed the losses." },
+      { en: "mendacious", tr: "мэндэйшэс", ru: "лживый / лицемерный", example: "A mendacious financial statement." },
+      { en: "meretricious", tr: "мэритришэс", ru: "показной / пошлый", example: "Meretricious economic arguments." },
+      { en: "mollify", tr: "молифай", ru: "смягчать / успокаивать", example: "The statement failed to mollify markets." },
+      { en: "moribund", tr: "морибанд", ru: "умирающий / находящийся в упадке", example: "A moribund industry." },
+      { en: "munificent", tr: "мьюнифисэнт", ru: "щедрый", example: "A munificent fiscal package." },
+      { en: "nefarious", tr: "нифэриэс", ru: "гнусный / бесчестный", example: "Nefarious financial schemes." },
+      { en: "obfuscate", tr: "обфаскэйт", ru: "запутывать / затуманивать", example: "Jargon obfuscates the meaning." },
+      { en: "obstreperous", tr: "обстрэпэрэс", ru: "буйный / непокорный", example: "An obstreperous parliament." },
+      { en: "onerous", tr: "оунэрэс", ru: "обременительный / тяжёлый", example: "Onerous regulatory requirements." },
+      { en: "opprobrium", tr: "опроубриэм", ru: "позор / бесчестье", example: "The policy attracted universal opprobrium." },
+      { en: "palliative", tr: "пэлиэтив", ru: "паллиативный / полумера", example: "A palliative, not a cure." },
+      { en: "panacea", tr: "пэнэсиэ", ru: "панацея", example: "There is no panacea for inflation." },
+      { en: "parsimonious", tr: "парсимоуниэс", ru: "скупой / экономный", example: "A parsimonious fiscal approach." },
+      { en: "pecuniary", tr: "пикьюниэри", ru: "денежный / финансовый", example: "Pecuniary incentives drive behavior." },
+      { en: "pellucid", tr: "пэлюсид", ru: "прозрачный / ясный", example: "A pellucid explanation of the model." },
+      { en: "penurious", tr: "пэньюриэс", ru: "скупой / крайне бедный", example: "Penurious public investment." },
+      { en: "perspicacious", tr: "пёрспикэйшэс", ru: "проницательный", example: "A perspicacious analysis." },
+      { en: "plenary", tr: "пленэри", ru: "пленарный / полный", example: "The plenary session addressed reform." },
+      { en: "polemic", tr: "полэмик", ru: "полемика / полемический", example: "A polemic against neoliberalism." },
+      { en: "predicate", tr: "прэдикэйт", ru: "основывать / обуславливать", example: "The model is predicated on rational expectations." },
+      { en: "preponderance", tr: "припондэрэнс", ru: "перевес / преобладание", example: "A preponderance of evidence." },
+      { en: "prodigious", tr: "продиджэс", ru: "огромный / удивительный", example: "Prodigious fiscal deficits." },
+      { en: "profligate", tr: "профлигэт", ru: "расточительный", example: "Profligate government spending." },
+      { en: "propitious", tr: "прэпишэс", ru: "благоприятный", example: "Propitious conditions for reform." },
+      { en: "punitive", tr: "пьюнитив", ru: "карательный / штрафной", example: "Punitive tariffs were imposed." },
+      { en: "quixotic", tr: "квиксотик", ru: "донкихотский / нереалистичный", example: "A quixotic pursuit of zero inflation." },
+      { en: "rapprochement", tr: "рэпрошмон", ru: "сближение / восстановление отношений", example: "A fiscal-monetary rapprochement." },
+      { en: "recalcitrant", tr: "рикэлситрэнт", ru: "непокорный / строптивый", example: "A recalcitrant debtor nation." },
+      { en: "recondite", tr: "рэкондайт", ru: "малоизвестный / глубокий", example: "Recondite aspects of monetary theory." },
+      { en: "remuneration", tr: "римьюнэрэйшн", ru: "вознаграждение / оплата", example: "Executive remuneration is controversial." },
+      { en: "rescind", tr: "рисинд", ru: "отменять / аннулировать", example: "The regulation was rescinded." },
+      { en: "sine qua non", tr: "сайни куа нон", ru: "непременное условие", example: "Trust is the sine qua non of finance." },
+      { en: "surreptitious", tr: "сарэптишэс", ru: "тайный / скрытый", example: "Surreptitious capital outflows." },
+      { en: "tantamount", tr: "тэнтэмаунт", ru: "равнозначный / равносильный", example: "Silence was tantamount to agreement." },
+      { en: "tendentious", tr: "тэндэншэс", ru: "тенденциозный", example: "A tendentious interpretation of the data." },
+      { en: "tergiversate", tr: "тёрдживэсэйт", ru: "изворачиваться / менять позицию", example: "Politicians tergiversated on the issue." },
+      { en: "trenchant", tr: "трэнчэнт", ru: "острый / резкий / проницательный", example: "A trenchant critique of austerity." },
+      { en: "tumultuous", tr: "тьюмалчуэс", ru: "бурный / беспокойный", example: "A tumultuous year for markets." },
+      { en: "unconscionable", tr: "анконшэнэбл", ru: "чудовищный / непомерный", example: "Unconscionable executive bonuses." },
+      { en: "untenable", tr: "антэнэбл", ru: "несостоятельный / неприемлемый", example: "An untenable fiscal position." },
+      { en: "usurious", tr: "южуриэс", ru: "ростовщический", example: "Usurious interest rates." },
+      { en: "vacillate", tr: "вэсилэйт", ru: "колебаться / быть нерешительным", example: "The committee vacillated on the rate decision." },
+      { en: "venal", tr: "винл", ru: "продажный / коррумпированный", example: "Venal officials facilitated fraud." },
+      { en: "verbose", tr: "вёбоуз", ru: "многословный", example: "A verbose and opaque report." },
+      { en: "vicissitude", tr: "висиситьюд", ru: "превратность / перемена", example: "The vicissitudes of the business cycle." },
+      { en: "vitiate", tr: "вишиэйт", ru: "портить / лишать силы", example: "Errors vitiate the conclusions." },
+      { en: "voluble", tr: "вольюбл", ru: "словоохотливый / бойкий", example: "A voluble finance minister." },
+      { en: "zenith", tr: "зэнис", ru: "зенит / высшая точка", example: "Markets reached their zenith in Q4." },
+    ],
+  },
+];
+const GRAMMAR_EXERCISES = [
+  { title: "Conditionals", icon: "🔀", exercises: [
+    { sentence: "If I ___ (know) about the meeting, I would have attended.", answer: "had known", hint: "Third conditional: past perfect" },
+    { sentence: "Were the data ___ (be) available, we could run the model.", answer: "to be", hint: "Formal conditional inversion" },
+    { sentence: "Had they ___ (invest) earlier, the returns would be higher.", answer: "invested", hint: "Inverted third conditional" },
+    { sentence: "If demand ___ (rise) further, inflation will accelerate.", answer: "rises", hint: "First conditional: present simple" },
+    { sentence: "She would accept the offer if the salary ___ (be) higher.", answer: "were", hint: "Second conditional: subjunctive" },
+  ]},
+  { title: "Tenses", icon: "⏳", exercises: [
+    { sentence: "By next quarter, we ___ (complete) the audit.", answer: "will have completed", hint: "Future perfect" },
+    { sentence: "The company ___ (operate) at a loss for three years now.", answer: "has been operating", hint: "Present perfect continuous" },
+    { sentence: "Before the crisis hit, regulators ___ (ignore) the warnings.", answer: "had been ignoring", hint: "Past perfect continuous" },
+    { sentence: "GDP ___ (grow) steadily since 2020.", answer: "has been growing", hint: "Present perfect continuous" },
+    { sentence: "By the time the report was published, the data ___ (become) obsolete.", answer: "had become", hint: "Past perfect" },
+  ]},
+  { title: "Articles", icon: "📝", exercises: [
+    { sentence: "___ unemployment rate fell to 3.5%.", answer: "The", hint: "Specific/known rate" },
+    { sentence: "This is ___ unprecedented situation.", answer: "an", hint: "Before a vowel sound" },
+    { sentence: "She gave ___ insightful analysis of the data.", answer: "an", hint: "Before a vowel sound" },
+    { sentence: "___ inflation is a monetary phenomenon, according to Friedman.", answer: "—", hint: "Zero article. Type — or leave blank" },
+    { sentence: "He is ___ only economist who predicted the crash.", answer: "the", hint: "'only' requires 'the'" },
+  ]},
+];
+
+const PHRASES = [
+  { phrase: "to be on the same page", meaning: "быть на одной волне", example: "Let's make sure we're all on the same page." },
+  { phrase: "to move the needle", meaning: "сдвинуть с мёртвой точки", example: "This strategy moved the needle on retention." },
+  { phrase: "to play devil's advocate", meaning: "намеренно возражать", example: "Let me play devil's advocate here." },
+  { phrase: "the bottom line", meaning: "суть / чистая прибыль", example: "The bottom line is we need to cut costs." },
+  { phrase: "to go down a rabbit hole", meaning: "углубиться / уйти в сторону", example: "I went down a rabbit hole reading about QM." },
+  { phrase: "to think outside the box", meaning: "мыслить нестандартно", example: "We need to think outside the box." },
+  { phrase: "a ballpark figure", meaning: "приблизительная цифра", example: "Give me a ballpark figure for the cost." },
+  { phrase: "to get the ball rolling", meaning: "начать / запустить процесс", example: "Let's get the ball rolling." },
+  { phrase: "to hit the ground running", meaning: "начать без раскачки", example: "She hit the ground running in her new role." },
+  { phrase: "a steep learning curve", meaning: "сложный процесс обучения", example: "The software has a steep learning curve." },
+];
+
+const SENTENCE_TASKS = [
+  { words: ["The","central","bank","raised","the","interest","rate"], correct: "The central bank raised the interest rate" },
+  { words: ["Despite","the","recession","exports","continued","to","grow"], correct: "Despite the recession exports continued to grow" },
+  { words: ["Fiscal","policy","should","complement","monetary","policy"], correct: "Fiscal policy should complement monetary policy" },
+  { words: ["Investors","are","increasingly","concerned","about","inflation"], correct: "Investors are increasingly concerned about inflation" },
+  { words: ["The","yield","curve","has","been","inverted","since","July"], correct: "The yield curve has been inverted since July" },
+  { words: ["Quantitative","easing","expanded","the","money","supply","dramatically"], correct: "Quantitative easing expanded the money supply dramatically" },
+];
+
+// ─── APP STATE ─────────────────────────────────────────────────────────
+const state = {
+  tab: 'flashcards',
+  // flashcards
+  setIdx: 0, cardIdx: 0, flipped: false, known: new Set(), learning: new Set(),
+  // dictionary
+  search: '', levelFilter: -1,
+  // grammar
+  topicIdx: 0, answers: {}, checked: {},
+  // idioms
+  expanded: null, quiz: false, quizIdx: 0, quizAns: {}, shuffledPhrases: [],
+  quizOpts: [],
+  // sentence
+  taskIdx: 0, selected: [], sentStatus: null, shuffledWords: [],
+};
+
+const totalWords = VOCAB_SETS.reduce((a,s) => a + s.words.length, 0);
+
+function shuffleArray(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i+1)); [a[i],a[j]] = [a[j],a[i]]; }
+  return a;
+}
+
+// ─── RENDER ENGINE ─────────────────────────────────────────────────────
+const $ = id => document.getElementById(id);
+const app = document.getElementById('app');
+
+function render() {
+  const tabs = [
+    {id:'flashcards',label:'Карточки',icon:'🃏'},
+    {id:'dictionary',label:'Словарь',icon:'📖'},
+    {id:'grammar',label:'Грамматика',icon:'📐'},
+    {id:'idioms',label:'Идиомы',icon:'💡'},
+    {id:'builder',label:'Конструктор',icon:'🧱'},
+  ];
+
+  let html = `<h1>English Lab</h1><p class="subtitle">${totalWords} words · A0→C2 · Grammar · Idioms</p>`;
+  html += `<div class="tabs">`;
+  tabs.forEach(t => {
+    html += `<button class="tab ${state.tab===t.id?'active':''}" onclick="switchTab('${t.id}')"><span class="tab-icon">${t.icon}</span>${t.label}</button>`;
+  });
+  html += `</div><div class="fade-in" id="content">`;
+
+  if (state.tab === 'flashcards') html += renderFlashcards();
+  else if (state.tab === 'dictionary') html += renderDictionary();
+  else if (state.tab === 'grammar') html += renderGrammar();
+  else if (state.tab === 'idioms') html += renderIdioms();
+  else if (state.tab === 'builder') html += renderBuilder();
+
+  html += `</div>`;
+  app.innerHTML = html;
+}
+
+function switchTab(id) { state.tab = id; render(); }
+
+// ─── FLASHCARDS ────────────────────────────────────────────────────────
+function renderFlashcards() {
+  const set = VOCAB_SETS[state.setIdx];
+  const word = set.words[state.cardIdx];
+  const total = set.words.length;
+  const progress = state.known.size / total;
+  const c = set.color || '#58A6FF';
+
+  let html = `<div class="chips">`;
+  VOCAB_SETS.forEach((s,i) => {
+    const active = i === state.setIdx;
+    html += `<button class="chip" style="border-color:${active?s.color:'var(--border)'};background:${active?s.color+'18':'var(--surface)'};color:${active?s.color:'var(--textMuted)'}" onclick="resetFlashSet(${i})">${s.icon} ${s.level}</button>`;
+  });
+  html += `</div>`;
+
+  // Progress
+  const r = 18, circ = 2*Math.PI*r;
+  html += `<div class="progress-bar">
+    <svg width="44" height="44" style="transform:rotate(-90deg)">
+      <circle cx="22" cy="22" r="${r}" fill="none" stroke="var(--border)" stroke-width="3"/>
+      <circle cx="22" cy="22" r="${r}" fill="none" stroke="var(--accent)" stroke-width="3" stroke-dasharray="${circ}" stroke-dashoffset="${circ*(1-progress)}" stroke-linecap="round" style="transition:stroke-dashoffset 0.5s"/>
+    </svg>
+    <div><div style="font-size:14px;font-weight:600;color:${c};margin-bottom:2px">${set.title}</div>
+    <span>Знаю: <strong style="color:var(--green)">${state.known.size}</strong> · Учу: <strong style="color:var(--orange)">${state.learning.size}</strong> · Осталось: ${total-state.known.size-state.learning.size}</span></div>
+  </div>`;
+
+  // Card
+  html += `<div class="card ${state.flipped?'flipped':''}" style="border-color:${state.flipped?c:'var(--border)'}" onclick="flipCard()">
+    <div class="card-level" style="color:${c};background:${c}18;border:1px solid ${c}30">${set.level}</div>
+    <div class="card-counter">${state.cardIdx+1}/${total}</div>`;
+
+  if (!state.flipped) {
+    html += `<div class="card-word">${word.en}</div>`;
+    if (word.tr) html += `<div class="card-tr">[ ${word.tr} ]</div>`;
+    html += `<div class="card-example">"${word.example}"</div>`;
+  } else {
+    html += `<div class="card-ru" style="color:${c}">${word.ru}</div>`;
+    if (word.tr) html += `<div class="card-back-tr">[ ${word.tr} ]</div>`;
+    html += `<div class="card-back-pair"><strong>${word.en}</strong> — ${word.ru}</div>`;
+    html += `<div class="card-back-example">"${word.example}"</div>`;
+  }
+  html += `</div>`;
+
+  if (state.flipped) {
+    html += `<div class="actions">
+      <button class="btn btn-learn" onclick="nextCard('learning')">🔄 Ещё учу</button>
+      <button class="btn btn-know" onclick="nextCard('known')">✓ Знаю</button>
+    </div>`;
+  }
+  return html;
+}
+
+function resetFlashSet(i) {
+  state.setIdx=i; state.cardIdx=0; state.flipped=false;
+  state.known=new Set(); state.learning=new Set(); render();
+}
+function flipCard() { state.flipped=!state.flipped; render(); }
+function nextCard(mark) {
+  if (mark==='known') state.known.add(state.cardIdx);
+  else state.learning.add(state.cardIdx);
+  state.flipped=false;
+  const total = VOCAB_SETS[state.setIdx].words.length;
+  state.cardIdx = (state.cardIdx+1) % total;
+  render();
+}
+
+// ─── DICTIONARY ────────────────────────────────────────────────────────
+function renderDictionary() {
+  const allWords = [];
+  VOCAB_SETS.forEach((set,si) => {
+    set.words.forEach(w => allWords.push({...w, level:set.level, color:set.color, catIdx:si}));
+  });
+  let filtered = state.levelFilter >= 0 ? allWords.filter(w => w.catIdx === state.levelFilter) : allWords;
+  if (state.search.trim()) {
+    const q = state.search.trim().toLowerCase();
+    filtered = filtered.filter(w => w.en.toLowerCase().includes(q) || w.ru.toLowerCase().includes(q));
+  }
+
+  let html = `<div style="font-size:13px;color:var(--textMuted);margin-bottom:14px">Всего слов: <strong style="color:var(--accent)">${allWords.length}</strong></div>`;
+  html += `<input class="search-input" type="text" placeholder="Поиск по EN или RU..." value="${state.search}" oninput="dictSearch(this.value)" style="margin-bottom:14px">`;
+
+  html += `<div class="chips" style="margin-bottom:10px">`;
+  html += `<button class="chip ${state.levelFilter===-1?'active':''}" onclick="dictFilter(-1)">Все</button>`;
+  VOCAB_SETS.forEach((s,i) => {
+    const active = state.levelFilter===i;
+    html += `<button class="chip" style="border-color:${active?s.color:'var(--border)'};background:${active?s.color+'18':'var(--surface)'};color:${active?s.color:'var(--textMuted)'}" onclick="dictFilter(${i})">${s.level}</button>`;
+  });
+  html += `</div>`;
+  html += `<div style="font-size:12px;color:var(--textMuted);margin-bottom:10px">Найдено: ${filtered.length}</div>`;
+
+  html += `<div class="dict-list">`;
+  filtered.slice(0,120).forEach(w => {
+    html += `<div class="dict-item">
+      <span class="dict-level" style="color:${w.color};background:${w.color}18;border:1px solid ${w.color}30">${w.level}</span>
+      <div style="flex:1;min-width:0">
+        <div class="dict-word">${w.en} ${w.tr?`<span class="dict-tr">[ ${w.tr} ]</span>`:''}</div>
+        <div class="dict-ru">${w.ru}</div>
+      </div>
+    </div>`;
+  });
+  if (filtered.length > 120) html += `<div style="padding:12px;text-align:center;font-size:12px;color:var(--textMuted)">...и ещё ${filtered.length-120}. Уточните поиск.</div>`;
+  html += `</div>`;
+  return html;
+}
+
+function dictSearch(v) { state.search = v; render(); setTimeout(()=>{const el=document.querySelector('.search-input');if(el){el.focus();el.setSelectionRange(v.length,v.length);}},0); }
+function dictFilter(i) { state.levelFilter = i; render(); }
+
+// ─── GRAMMAR ───────────────────────────────────────────────────────────
+function renderGrammar() {
+  const topic = GRAMMAR_EXERCISES[state.topicIdx];
+  let html = `<div class="chips">`;
+  GRAMMAR_EXERCISES.forEach((t,i) => {
+    const active = i===state.topicIdx;
+    html += `<button class="chip" style="border-color:${active?'var(--purple)':'var(--border)'};background:${active?'var(--purpleDim)':'var(--surface)'};color:${active?'var(--purple)':'var(--textMuted)'}" onclick="grammarTopic(${i})">${t.icon} ${t.title}</button>`;
+  });
+  html += `</div>`;
+
+  const score = topic.exercises.reduce((a,_,i) => a+(state.checked[`${state.topicIdx}-${i}`]==='correct'?1:0),0);
+  const attempted = topic.exercises.filter((_,i) => state.checked[`${state.topicIdx}-${i}`]).length;
+  if (attempted > 0) html += `<div style="font-size:13px;color:var(--textMuted);margin-bottom:14px">Результат: <strong style="color:var(--green)">${score}</strong> / ${attempted}</div>`;
+
+  topic.exercises.forEach((ex,i) => {
+    const key = `${state.topicIdx}-${i}`;
+    const status = state.checked[key] || '';
+    html += `<div class="grammar-card ${status}">
+      <div class="grammar-sentence">${ex.sentence}</div>
+      <div class="grammar-input-row">
+        <input class="grammar-input" type="text" placeholder="Your answer..." value="${state.answers[key]||''}" oninput="grammarInput('${key}',this.value)" onkeydown="if(event.key==='Enter')grammarCheck(${i})" ${status==='correct'?'disabled':''}>
+        <button class="grammar-check ${status==='correct'?'done':''}" onclick="grammarCheck(${i})" ${status==='correct'?'disabled':''}>${status==='correct'?'✓':'Check'}</button>
+      </div>`;
+    if (status==='wrong') html += `<div class="feedback"><span style="color:var(--red)">Ответ: </span><strong style="color:var(--text)">${ex.answer}</strong> <span style="color:var(--textMuted)">(${ex.hint})</span></div>`;
+    if (status==='correct') html += `<div class="feedback" style="color:var(--green)">✓ <span style="color:var(--textMuted)">(${ex.hint})</span></div>`;
+    html += `</div>`;
+  });
+  return html;
+}
+
+function grammarTopic(i) { state.topicIdx = i; render(); }
+function grammarInput(key,val) { state.answers[key] = val; }
+function grammarCheck(i) {
+  const key = `${state.topicIdx}-${i}`;
+  const u = (state.answers[key]||'').trim().toLowerCase();
+  const c = GRAMMAR_EXERCISES[state.topicIdx].exercises[i].answer.toLowerCase();
+  state.checked[key] = u===c ? 'correct' : 'wrong';
+  render();
+}
+
+// ─── IDIOMS ────────────────────────────────────────────────────────────
+function renderIdioms() {
+  if (state.quiz && state.shuffledPhrases.length > 0) return renderIdiomsQuiz();
+
+  let html = `<div style="display:flex;justify-content:flex-end;margin-bottom:12px">
+    <button class="btn btn-purple" onclick="startIdiomsQuiz()">🧩 Квиз</button>
+  </div>`;
+
+  PHRASES.forEach((p,i) => {
+    const open = state.expanded === i;
+    html += `<div class="idiom-card ${open?'open':''}" onclick="toggleIdiom(${i})">
+      <div class="idiom-header">
+        <span class="idiom-title">${p.phrase}</span>
+        <span class="idiom-arrow">▾</span>
+      </div>`;
+    if (open) html += `<div class="idiom-body"><div class="idiom-meaning">${p.meaning}</div><div class="idiom-example">"${p.example}"</div></div>`;
+    html += `</div>`;
+  });
+  return html;
+}
+
+function renderIdiomsQuiz() {
+  const cur = state.shuffledPhrases[state.quizIdx];
+  const answered = state.quizAns[state.quizIdx] !== undefined;
+
+  let html = `<div style="display:flex;justify-content:space-between;margin-bottom:18px">
+    <button class="btn btn-muted" onclick="endIdiomsQuiz()">← Назад</button>
+    <span style="font-size:12px;color:var(--textMuted)">${state.quizIdx+1}/${state.shuffledPhrases.length}</span>
+  </div>`;
+  html += `<div class="quiz-phrase"><div class="quiz-phrase-text">${cur.phrase}</div></div>`;
+
+  state.quizOpts.forEach((opt,i) => {
+    const isSel = state.quizAns[state.quizIdx] === opt;
+    const isRight = opt === cur.meaning;
+    let cls = '';
+    if (answered && isRight) cls = 'right';
+    else if (answered && isSel && !isRight) cls = 'wrong-sel';
+    html += `<button class="quiz-opt ${cls}" onclick="quizAnswer(${state.quizIdx},'${opt.replace(/'/g,"\\'")}')" ${answered?'disabled':''}>${opt}</button>`;
+  });
+
+  if (answered) {
+    const last = state.quizIdx >= state.shuffledPhrases.length - 1;
+    html += `<div class="actions"><button class="btn btn-accent" onclick="${last?'endIdiomsQuiz()':'nextQuiz()'}">${last?'Завершить':'Дальше →'}</button></div>`;
+  }
+  return html;
+}
+
+function toggleIdiom(i) { state.expanded = state.expanded===i?null:i; render(); }
+function startIdiomsQuiz() {
+  state.quiz=true; state.quizIdx=0; state.quizAns={};
+  state.shuffledPhrases = shuffleArray(PHRASES);
+  setupQuizOpts();
+  render();
+}
+function setupQuizOpts() {
+  const cur = state.shuffledPhrases[state.quizIdx];
+  state.quizOpts = shuffleArray([cur.meaning, ...shuffleArray(PHRASES.filter(p=>p!==cur)).slice(0,3).map(p=>p.meaning)]);
+}
+function endIdiomsQuiz() { state.quiz=false; state.quizIdx=0; state.quizAns={}; render(); }
+function quizAnswer(idx,opt) { state.quizAns[idx]=opt; render(); }
+function nextQuiz() { state.quizIdx++; setupQuizOpts(); render(); }
+
+// ─── SENTENCE BUILDER ──────────────────────────────────────────────────
+function renderBuilder() {
+  if (state.shuffledWords.length === 0) state.shuffledWords = shuffleArray(SENTENCE_TASKS[state.taskIdx].words);
+
+  let html = `<div style="font-size:12px;color:var(--textMuted);margin-bottom:16px">Составьте предложение · ${state.taskIdx+1}/${SENTENCE_TASKS.length}</div>`;
+
+  const s = state.sentStatus;
+  html += `<div class="drop-zone ${s||''}">`;
+  if (state.selected.length === 0) html += `<span style="color:var(--textMuted);font-size:13px">Нажимайте на слова...</span>`;
+  state.selected.forEach((sel,i) => {
+    html += `<span class="word-tile" onclick="removeWord(${i})">${sel.word}</span>`;
+  });
+  html += `</div>`;
+
+  const used = new Set(state.selected.map(s=>s.origIdx));
+  html += `<div class="word-bank">`;
+  state.shuffledWords.forEach((w,i) => {
+    html += `<button class="bank-word ${used.has(i)?'used':''}" onclick="addWord('${w.replace(/'/g,"\\'")}',${i})" ${used.has(i)||s?'disabled':''}>${w}</button>`;
+  });
+  html += `</div>`;
+
+  html += `<div class="actions">`;
+  if (!s) html += `<button class="btn btn-accent" onclick="checkSentence()" ${state.selected.length===0?'disabled':''}>Проверить</button>`;
+  if (s) {
+    if (s==='wrong') html += `<div style="font-size:12px;color:var(--red)">Правильно: <strong style="color:var(--text)">${SENTENCE_TASKS[state.taskIdx].correct}</strong></div>`;
+    html += `<button class="btn btn-accent" onclick="nextSentence()">Дальше →</button>`;
+  }
+  html += `</div>`;
+  return html;
+}
+
+function addWord(w,i) { if (!state.sentStatus) { state.selected.push({word:w,origIdx:i}); render(); } }
+function removeWord(idx) { if (!state.sentStatus) { state.selected.splice(idx,1); render(); } }
+function checkSentence() {
+  const attempt = state.selected.map(s=>s.word).join(' ');
+  state.sentStatus = attempt === SENTENCE_TASKS[state.taskIdx].correct ? 'correct' : 'wrong';
+  render();
+}
+function nextSentence() {
+  state.taskIdx = (state.taskIdx + 1) % SENTENCE_TASKS.length;
+  state.selected = []; state.sentStatus = null;
+  state.shuffledWords = shuffleArray(SENTENCE_TASKS[state.taskIdx].words);
+  render();
+}
+
+// ─── INIT ──────────────────────────────────────────────────────────────
+render();
+
+// ─── SERVICE WORKER (inline) ───────────────────────────────────────────
+if ('serviceWorker' in navigator) {
+  const swCode = `
+    const CACHE = 'english-lab-v1';
+    const URLS = ['./', 'https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500;600;700&display=swap'];
+    self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(URLS)).then(() => self.skipWaiting())));
+    self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
+    self.addEventListener('fetch', e => {
+      e.respondWith(caches.match(e.request).then(r => r || fetch(e.request).then(res => {
+        const clone = res.clone();
+        caches.open(CACHE).then(c => c.put(e.request, clone));
+        return res;
+      }).catch(() => new Response('Offline', {status:503}))));
+    });
+  `;
+  const blob = new Blob([swCode], {type: 'application/javascript'});
+  const swUrl = URL.createObjectURL(blob);
+  navigator.serviceWorker.register(swUrl).catch(() => {});
+}
+</script>
+</body>
+</html>
